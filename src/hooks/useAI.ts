@@ -5,6 +5,7 @@
  *  - abbrechen() beendet eine laufende Antwort (AbortController), der bisher empfangene Text bleibt stehen
  *  - jede Nachricht hat eine stabile id als React-Listenkey
  *  - Fehler werden mit beschreibeKiFehler() in verständliche Meldungen übersetzt
+ *  - ESA 3: fehlerKennung meldet, ob /api/ki wegen Tageslimit oder Zugangscode abgelehnt hat
  * Verwendet in SeeDetail und in useBeraterAnfrage (KI-Berater), beides von Christoph Hauser (Person B).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
@@ -12,9 +13,9 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Nachricht } from '../typen/ai';
+import type { KiKennung, Nachricht } from '../typen/ai';
 import type { UseAI } from '../typen/schnittstellen';
-import { baueVerlauf, beschreibeKiFehler, chatStream } from '../utils/aiStream';
+import { baueVerlauf, beschreibeKiFehler, chatStream, KiAblehnung } from '../utils/aiStream';
 
 export const useAI: UseAI = (optionen = {}) => {
   const { systemPrompt, maxNachrichten = 20 } = optionen;
@@ -22,6 +23,7 @@ export const useAI: UseAI = (optionen = {}) => {
   const [nachrichten, setNachrichten] = useState<Nachricht[]>([]);
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
   const [fehler, setFehler] = useState<string | null>(null);
+  const [fehlerKennung, setFehlerKennung] = useState<KiKennung | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
   // Seite verlassen: laufende Antwort abbrechen
@@ -38,6 +40,7 @@ export const useAI: UseAI = (optionen = {}) => {
       // leere Antwort vorbereiten, in die der Stream schreibt
       setNachrichten((alt) => [...alt, frage, { id: antwortId, role: 'assistant', content: '' }]);
       setFehler(null);
+      setFehlerKennung(null);
       setIsStreaming(true);
 
       const controller = new AbortController();
@@ -55,6 +58,7 @@ export const useAI: UseAI = (optionen = {}) => {
         beenden,
         (err) => {
           setFehler(beschreibeKiFehler(err));
+          setFehlerKennung(err instanceof KiAblehnung ? err.kennung : null);
           beenden();
         },
         controller.signal,
@@ -72,8 +76,9 @@ export const useAI: UseAI = (optionen = {}) => {
     controllerRef.current?.abort();
     setNachrichten([]);
     setFehler(null);
+    setFehlerKennung(null);
     setIsStreaming(false);
   }, []);
 
-  return { nachrichten, isStreaming, fehler, sendeNachricht, abbrechen, zuruecksetzen };
+  return { nachrichten, isStreaming, fehler, fehlerKennung, sendeNachricht, abbrechen, zuruecksetzen };
 };

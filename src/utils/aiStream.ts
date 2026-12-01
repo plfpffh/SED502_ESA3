@@ -4,27 +4,50 @@
  * Abweichung vom Kompendium: Der Browser ruft nicht die LLM-API direkt auf, sondern den eigenen Endpunkt /api/ki.
  * Der API-Key bleibt dadurch auf dem Server. /api/ki liefert bereits reinen Text, deshalb wird hier kein
  * anbieterspezifisches SSE-Format gelesen.
+ * ESA 3: Ein gespeicherter Zugangscode geht im Header X-KI-Zugangscode mit. Lehnt /api/ki wegen Tageslimit oder
+ * Zugangscode ab, kommt der Fehler als KiAblehnung mit Kennung zurück, damit die App das Freischalt-Formular zeigt.
+ * Einen ungültigen Code löscht chatStream sofort, sonst würde jede weitere Anfrage abgelehnt.
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann
  */
 
 // mit Endung, weil auch die Tests (Node) diese Datei laden
-import type { Nachricht } from '../typen/ai.ts';
+import type { KiKennung, Nachricht } from '../typen/ai.ts';
 import type { ChatStream } from '../typen/schnittstellen.ts';
 import { HttpFehler } from './fetchJSON.ts';
+import { leseZugangscode, loescheZugangscode } from './zugangscode.ts';
 
-/** Liest die Meldung { fehler } aus einer Fehlerantwort von /api/ki, sonst null. */
-async function meldungAusAntwort(antwort: Response): Promise<string | null> {
+const KI_KENNUNGEN: readonly string[] = ['KONTINGENT_AUFGEBRAUCHT', 'CODE_UNGUELTIG', 'NUR_MIT_ZUGANGSCODE'] satisfies KiKennung[];
+
+/** Ablehnung durch /api/ki wegen Tageslimit oder Zugangscode: HttpFehler mit Kennung. */
+export class KiAblehnung extends HttpFehler {
+  readonly kennung: KiKennung;
+
+  constructor(status: number, meldung: string, kennung: KiKennung) {
+    super(status, meldung);
+    this.name = 'KiAblehnung';
+    this.kennung = kennung;
+  }
+}
+
+/** Fehler aus einer Fehlerantwort { fehler, kennung? } von /api/ki; unbekannte Kennungen werden ignoriert. */
+async function fehlerAusAntwort(antwort: Response): Promise<HttpFehler> {
+  let meldung: string | null = null;
+  let kennung: KiKennung | null = null;
   try {
     const body: unknown = await antwort.json();
-    if (body !== null && typeof body === 'object' && 'fehler' in body && typeof body.fehler === 'string') {
-      return body.fehler;
+    if (body !== null && typeof body === 'object') {
+      if ('fehler' in body && typeof body.fehler === 'string') meldung = body.fehler;
+      if ('kennung' in body && typeof body.kennung === 'string' && KI_KENNUNGEN.includes(body.kennung)) {
+        kennung = body.kennung as KiKennung;
+      }
     }
   } catch {
     // kein JSON
   }
-  return null;
+  const text = meldung ?? `HTTP Fehler ${antwort.status}`;
+  return kennung ? new KiAblehnung(antwort.status, text, kennung) : new HttpFehler(antwort.status, text);
 }
 
 /**
@@ -33,15 +56,18 @@ async function meldungAusAntwort(antwort: Response): Promise<string | null> {
  */
 export const chatStream: ChatStream = async (nachrichten, onChunk, onFertig, onFehler, signal) => {
   try {
+    const zugangscode = leseZugangscode();
     const antwort = await fetch('/api/ki', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(zugangscode ? { 'X-KI-Zugangscode': zugangscode } : {}) },
       // an die API gehen nur role und content, nicht die id aus dem lokalen Verlauf
       body: JSON.stringify({ nachrichten: nachrichten.map(({ role, content }) => ({ role, content })) }),
       signal,
     });
     if (!antwort.ok) {
-      throw new HttpFehler(antwort.status, (await meldungAusAntwort(antwort)) ?? `HTTP Fehler ${antwort.status}`);
+      const fehler = await fehlerAusAntwort(antwort);
+      if (fehler instanceof KiAblehnung && fehler.kennung === 'CODE_UNGUELTIG') loescheZugangscode();
+      throw fehler;
     }
 
     const reader = antwort.body?.getReader();

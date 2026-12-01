@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baueVerlauf, beschreibeKiFehler, chatStream } from '../src/utils/aiStream.ts';
+import { baueVerlauf, beschreibeKiFehler, chatStream, KiAblehnung } from '../src/utils/aiStream.ts';
 import { HttpFehler } from '../src/utils/fetchJSON.ts';
+import { leseZugangscode, speichereZugangscode } from '../src/utils/zugangscode.ts';
+import { sessionStorageNachbilden } from './sessionStorageNachbildung.ts';
 import type { Nachricht } from '../src/typen/ai.ts';
 
 const frage: Nachricht = { id: '1', role: 'user', content: 'Wo kann ich baden?' };
@@ -77,4 +79,49 @@ test('baueVerlauf: maxNachrichten 0 schickt keinen Verlauf mit, nur die Systeman
   const verlauf: Nachricht[] = [{ id: 'a', role: 'user', content: 'eins' }];
   assert.deepEqual(baueVerlauf(verlauf, 'Regeln', 0).map((n) => n.content), ['Regeln']);
   assert.deepEqual(baueVerlauf(verlauf, undefined, 0), []);
+});
+
+// ESA 3: Kennung und Zugangscode
+
+test('Ablehnung durch das Kontingent: KiAblehnung mit Kennung und Meldung des Servers', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ fehler: 'Die freien KI-Anfragen für heute sind aufgebraucht.', kennung: 'KONTINGENT_AUFGEBRAUCHT' }, { status: 429 }));
+  const ergebnis = await sammle();
+  assert.ok(ergebnis.fehler instanceof KiAblehnung);
+  assert.equal(ergebnis.fehler.kennung, 'KONTINGENT_AUFGEBRAUCHT');
+  assert.equal(beschreibeKiFehler(ergebnis.fehler), 'Die freien KI-Anfragen für heute sind aufgebraucht.');
+});
+
+test('unbekannte Kennung wird ignoriert: normaler HttpFehler', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ fehler: 'Fehler', kennung: 'IRGENDWAS' }, { status: 429 }));
+  const ergebnis = await sammle();
+  assert.ok(ergebnis.fehler instanceof HttpFehler);
+  assert.ok(!(ergebnis.fehler instanceof KiAblehnung));
+});
+
+test('gespeicherter Zugangscode geht im Header mit, ohne Code kein Header', async (t) => {
+  sessionStorageNachbilden(t);
+  const abruf = t.mock.method(globalThis, 'fetch', async () => textAntwort([new TextEncoder().encode('Ja')]));
+  await sammle();
+  speichereZugangscode('mein-code');
+  await sammle();
+  const header = (aufruf: number) => (abruf.mock.calls[aufruf].arguments[1] as RequestInit).headers as Record<string, string>;
+  assert.equal(header(0)['X-KI-Zugangscode'], undefined);
+  assert.equal(header(1)['X-KI-Zugangscode'], 'mein-code');
+});
+
+test('ungültiger Code wird gelöscht, bei aufgebrauchtem Kontingent bleibt der Code', async (t) => {
+  sessionStorageNachbilden(t);
+  speichereZugangscode('falsch');
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ fehler: 'Der Zugangscode ist nicht gültig.', kennung: 'CODE_UNGUELTIG' }, { status: 403 }));
+  const ergebnis = await sammle();
+  assert.ok(ergebnis.fehler instanceof KiAblehnung && ergebnis.fehler.kennung === 'CODE_UNGUELTIG');
+  assert.equal(leseZugangscode(), null);
+
+  speichereZugangscode('richtig');
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ fehler: 'Freie KI-Anfragen sind gerade nicht verfügbar.', kennung: 'NUR_MIT_ZUGANGSCODE' }, { status: 503 }));
+  await sammle();
+  assert.equal(leseZugangscode(), 'richtig');
 });
