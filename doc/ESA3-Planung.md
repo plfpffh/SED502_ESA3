@@ -233,7 +233,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 **KI-Kontingent schützen (serverseitig):** Konzept unten
 - Tageszähler in Redis
 - Prüfung des Zugangscodes in `api/ki.ts`
-- Fehlercodes an `aiStream`/`useAI` weiterreichen
+- Fehlercodes an `aiStream`/`useAI` weiterreichen. ✅ Von **B** übernommen, zusammen mit dem Freischalt-Formular (Commit `cc7eea0`, PR #6): `KiFehler` mit Kennung, Header `X-KI-Zugangscode`, `utils/kiZugang.ts`. Der parallele PR #9 von A wurde deshalb ungemergt geschlossen (01.12.2026). A stellt danach nur `api/_kontingent.ts` auf den gemeinsamen Typ `KiFehlerkennung` aus `typen/ai.ts` um.
 - verständliche Meldungen, die unser Tageslimit vom Gemini-Limit unterscheiden: „Die freien KI-Anfragen für heute sind aufgebraucht“ statt „Gemini hat zu viele Anfragen“
 - Tests mit nachgebildetem Redis
 - `.env.example` um die neuen Variablen ergänzen: `KI_TAGESLIMIT`, `KI_ZUGANGSCODE_SHA512` und die Redis-Zugangsdaten, mit Kommentar, wie der Hash erzeugt wird
