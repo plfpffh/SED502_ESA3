@@ -13,3 +13,9 @@ export interface Nachricht {
   role: Rolle;
   content: string;
 }
+
+/**
+ * Kennung, mit der /api/ki eine Anfrage wegen Tageslimit oder Zugangscode ablehnt (ESA 3, api/_kontingent.ts).
+ * Einzige Definition: Server und Browser verwenden denselben Typ.
+ */
+export type KiKennung = 'KONTINGENT_AUFGEBRAUCHT' | 'CODE_UNGUELTIG' | 'NUR_MIT_ZUGANGSCODE';

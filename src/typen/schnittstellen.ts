@@ -11,7 +11,7 @@ import type { See } from './see.ts';
 import type { SeeMessung } from './messung.ts';
 import type { AktuelleKaelteserie, FrosttageWinter, Klimakennzahlen } from './klima.ts';
 import type { Auswahl, Filter, SeeAnsicht } from './ansicht.ts';
-import type { Nachricht } from './ai.ts';
+import type { KiKennung, Nachricht } from './ai.ts';
 import type { SeePrognose } from './prognose.ts';
 
 /**
@@ -96,6 +96,7 @@ export type UseAI = (optionen?: { systemPrompt?: string; maxNachrichten?: number
   nachrichten: Nachricht[];
   isStreaming: boolean;
   fehler: string | null;
+  fehlerKennung: KiKennung | null; // ESA 3: gesetzt, wenn /api/ki wegen Tageslimit oder Zugangscode ablehnt
   sendeNachricht: (inhalt: string) => Promise<void>;
   abbrechen: () => void;
   zuruecksetzen: () => void;
