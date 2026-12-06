@@ -23,8 +23,10 @@
  */
 
 import { createHash, timingSafeEqual } from 'node:crypto';
+import type { KiFehlerkennung } from '../src/typen/ai.ts';
 
-export type Kennung = 'KONTINGENT_AUFGEBRAUCHT' | 'CODE_UNGUELTIG' | 'NUR_MIT_ZUGANGSCODE';
+// Typ aus src/typen/ai.ts, damit Server und Browser (utils/aiStream.ts) dieselben Kennungen kennen
+export type Kennung = KiFehlerkennung;
 
 export type Entscheidung =
   | { erlaubt: true }
