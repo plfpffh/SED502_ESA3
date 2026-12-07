@@ -3,6 +3,7 @@
  *
  * Umschalter „Baden / Eissport“: Baden filtert nach Wassertemperatur, Eissport nach der aktuellen Kälteserie
  * bis gestern (README: Was die App kann). Fällt eine Quelle aus, bleiben die Seen der anderen sichtbar.
+ * Im Eissport-Modus steht der verlinkte Quellenhinweis für Open-Meteo direkt beim Text (ESA 3, doc/datenlizenzen.md).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann
@@ -37,8 +38,9 @@ export default function Seenliste(): React.JSX.Element {
       {filter.aktivitaet === 'eissport' && (
         <p>
           Angezeigt wird, wie viele Tage am Stück bis gestern das Tagesmittel der Lufttemperatur am See unter 0 °C lag
-          (Open-Meteo). Ab {KAELTESERIE_EISLAUFEN} Tagen gilt Eislaufen als klimatisch möglich. Über Eisdicke und
-          Freigaben sagt das nichts aus.
+          (Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo.com</a> unter{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>). Ab {KAELTESERIE_EISLAUFEN}{' '}
+          Tagen gilt Eislaufen als klimatisch möglich. Über Eisdicke und Freigaben sagt das nichts aus.
         </p>
       )}
 
