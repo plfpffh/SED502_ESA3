@@ -371,14 +371,15 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Hinweis: Bei öffentlichen Repositories erlauben die GitHub-Nutzungsbedingungen anderen GitHub-Nutzer\*innen trotzdem, den Code auf GitHub anzusehen und zu forken. Mehr erlaubt das nicht.
 - Ein privates Repository mit Lesezugriff für die Lehrperson wäre laut M08 ebenfalls zulässig. Es bringt im Vercel-Hobby-Plan aber Einschränkungen bei Deployments aus Commits anderer Personen. Wir bleiben deshalb bei öffentlich.
 
-**Fremder Code: Lizenzpflichten erfüllen.** Geprüft am 05.11.2026:
-- Im Bundle stecken 48 Pakete, ausschließlich mit freizügigen Lizenzen: MIT (35), ISC (11), BSD-3-Clause (1) und `victory-vendor` mit MIT, ISC und BSD-3-Clause (1).
+**Fremder Code: Lizenzpflichten erfüllen.** Geprüft am 07.12.2026 mit `scripts/lizenzen.ts`:
+- Im Bundle stecken 45 Pakete, ausschließlich mit freizügigen Lizenzen: MIT (32), ISC (11), BSD-3-Clause (1) und `victory-vendor` mit MIT, ISC und BSD-3-Clause (1).
+- Die erste Zählung am 05.11. ergab 48 Pakete. Sie enthielt auch `@types/react`, `@types/react-dom` und `csstype`. Diese stehen im Lockfile als `devOptional`, liefern nur Typen und landen nicht im Bundle. `npm audit` und `npm sbom` mit `--omit dev` lassen sie ebenfalls weg.
 - **Kein Copyleft**, also kein Anspruch auf Herausgabe von Quellcode.
 - Pflicht ist nur, Copyright-Vermerk und Lizenztext mitzuliefern. Unsere eigene Entscheidung „keine Weiterverwendung“ ändert daran nichts.
 
 | Maßnahme | Umsetzung (A) |
 |---|---|
-| Lizenzbericht | Der Build erzeugt aus `node_modules` (nur Laufzeit-Abhängigkeiten) eine Liste mit Paket, Version, Lizenz und Lizenztext. Werkzeug: eigenes kleines Skript oder `rollup-plugin-license`, Entscheidung A. |
+| Lizenzbericht | Der Build erzeugt aus `node_modules` (nur Laufzeit-Abhängigkeiten) eine Liste mit Paket, Version, Lizenz und Lizenztext. Werkzeug: eigenes kleines Skript `scripts/lizenzen.ts` statt `rollup-plugin-license`. So kommt keine neue Abhängigkeit dazu, und dieselbe Logik prüft in der CI. Ergebnis: `src/daten/lizenzen.json`, wird committet. |
 | Seite `/lizenzen` | Abschnitte: Nutzungsrechte; Drittsoftware aus dem Lizenzbericht; Datenquellen mit Lizenz und Namensnennung (Recherche von B); KI-Anbieter (Gemini, Nutzungsbedingungen des kostenlosen Kontingents). Link in der Fußzeile. |
 | SBOM | `npm sbom --omit dev --sbom-format cyclonedx` in der CI, als Artefakt des Laufs gespeichert |
 | Lizenzprüfung in der CI | Schlägt fehl, wenn eine Laufzeit-Abhängigkeit nicht auf der Positivliste steht (MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD). Gerade bei einem Code ohne freie Lizenz darf nicht unbemerkt eine GPL-Abhängigkeit dazukommen. |
