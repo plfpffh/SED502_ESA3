@@ -4,6 +4,8 @@
 
 Gruppenprojekt für die Einsendeaufgabe 3 (Abschlussprojekt) im Modul **SED502 Front-End Development** (Ferdinand Porsche FernFH, WS 2026/27) von **plfpffh** und **cchhrriiss**.
 
+**Live:** <https://sed-502-esa-3-kohl.vercel.app/>
+
 Die App zeigt für 14 Seen im Salzburger Seenland und im Salzkammergut die **aktuelle Wassertemperatur** und ordnet sie mit **Klimadaten seit dem Winter 1950/51** ein. Eine **KI** (Google Gemini) erklärt die Zahlen und empfiehlt, welcher See sich für einen Ausflug in den nächsten sieben Tagen eignet.
 
 **Zielgruppe:** Badegäste und Eissport-Interessierte in Salzburg und Oberösterreich sowie alle, die sehen wollen, wie sich der Klimawandel an den Seen der Region zeigt.
@@ -27,7 +29,7 @@ Die App zeigt für 14 Seen im Salzburger Seenland und im Salzkammergut die **akt
 
 ## Installation und Start
 
-Voraussetzung: **Node.js ab 22.18**.
+Voraussetzung: **Node.js 26** (wie auf Vercel und in der CI, siehe `engines` in `package.json`).
 
 ```bash
 npm install
@@ -42,13 +44,42 @@ cp .env.example .env    # danach den Key in .env eintragen; .env wird nie commit
 
 Ohne Key läuft die App trotzdem. Nur die KI-Funktionen melden dann „Die KI ist nicht eingerichtet“.
 
+Lokal genügt `GEMINI_API_KEY`. Zugangscode und Redis sind nur auf Vercel nötig: Ohne Redis gibt es beim lokalen Entwickeln kein Tageslimit. Alle Variablen stehen mit Erklärung in [`.env.example`](.env.example) und im Abschnitt [Deployment](#deployment).
+
 Weitere Befehle:
 
 ```bash
-npm run build      # TypeScript-Prüfung und Produktions-Build
-npm run lint       # ESLint
-npm test           # automatisierte Tests
+npm run build             # Lizenzbericht, TypeScript-Prüfung und Produktions-Build
+npm run lint              # ESLint
+npm test                  # automatisierte Tests
+npm run lizenzen          # Lizenzbericht neu erzeugen, nach jeder Änderung an den Abhängigkeiten
+npm run lizenzen:pruefen  # nur prüfen, ob der Lizenzbericht aktuell ist (läuft in der CI)
 ```
+
+## Deployment
+
+Die App läuft auf **Vercel** (Hobby-Plan), verbunden mit diesem GitHub-Repository:
+
+- **Production:** jeder Merge auf `main` → <https://sed-502-esa-3-kohl.vercel.app/>
+- **Preview:** jeder Pull Request bekommt eine eigene Vorschau-URL, die Vercel im Pull Request verlinkt. So lässt sich eine Änderung vor dem Merge online prüfen.
+
+Vercel erkennt Vite und führt `npm run build` aus. Die Funktionen in `api/` laufen als Vercel Functions mit Node.js 26.
+
+**[`vercel.json`](vercel.json)**
+- `"regions": ["fra1"]`: Die Functions laufen in Frankfurt, nahe bei den Nutzer\*innen und den Landesdiensten.
+- **SPA-Rewrite:** Jede Adresse außer `/api/…` liefert `index.html`. Dadurch funktionieren direkter Aufruf und Neuladen von z. B. `/seen/attersee`, React Router übernimmt im Browser. Unbekannte Adressen zeigt die App als eigene 404-Seite.
+
+**Umgebungsvariablen** (Vercel → Settings → Environment Variables, jeweils für Production und Preview)
+
+| Variable | wofür | Pflicht |
+|---|---|---|
+| `GEMINI_API_KEY` | Zugang zur Gemini API, nur in `api/ki.ts` gelesen | ja |
+| `KI_ZUGANGSCODE_SHA512` | SHA-512-Hash des Zugangscodes (128 Hex-Zeichen), siehe [Sicherheit](#sicherheit) | ja |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis für den Zähler des Tageskontingents. Setzt die Upstash-Integration aus dem Vercel Marketplace selbst, ebenso `KV_REST_API_READ_ONLY_TOKEN`, `KV_URL` und `REDIS_URL`, die die App nicht braucht | ja |
+| `KI_TAGESLIMIT` | freie KI-Anfragen pro Tag ohne Zugangscode | nein, Standard 10 |
+| `GEMINI_MODEL` | anderes Gemini-Modell | nein, Standard in `api/ki.ts` |
+
+Neue oder geänderte Variablen gelten erst nach einem neuen Deployment.
 
 ## Responsive Design und Barrierefreiheit
 
@@ -84,6 +115,9 @@ Die Produktions-App wurde am 28.11.2026 auf vier Seiten jeweils dreimal mobil un
 | Recharts | Diagramm der Frosttage pro Winter |
 | Serverless Functions (`api/`) | Proxys für die Landesdaten und für die KI, damit der API-Key auf dem Server bleibt |
 | Node Test Runner (`node --test`) | automatisierte Tests für Logik, Proxys, Datenquellen und KI-Anbindung |
+| Vercel | Hosting der App und der Functions, Preview je Pull Request (siehe Deployment) |
+| Upstash Redis | gemeinsamer Zähler für das KI-Tageskontingent, angesprochen über die REST-API mit `fetch`, ohne zusätzliches npm-Paket |
+| GitHub Actions | CI mit Lint, Tests, Build, Lizenzprüfung, `npm audit` und SBOM |
 
 ## APIs und Datenquellen
 
@@ -94,6 +128,7 @@ Die Produktions-App wurde am 28.11.2026 auf vier Seiten jeweils dreimal mobil un
 | [Open-Meteo Historical Weather](https://open-meteo.com/en/docs/historical-weather-api) | ERA5-Tageswerte der Lufttemperatur: Frosttage-Verlauf auf der Detailseite, Kennzahlen des letzten Winters für die KI-Einschätzung |
 | [Open-Meteo Forecast](https://open-meteo.com/en/docs) | Wetterprognose für den KI-Berater und Tagesmittel der letzten 92 Tage für die aktuelle Kälteserie |
 | Google Gemini (LLM-API) | KI-Einschätzung auf der Detailseite und KI-Berater, gestreamt |
+| [Upstash Redis](https://upstash.com/docs/redis/features/restapi) (REST-API) | Zähler der KI-Anfragen pro Tag, nur serverseitig in `api/_kontingent.ts` |
 | Deutschsprachige Wikipedia | Fläche, Tiefe und Seehöhe (Stammdaten aus ESA 1) |
 
 Hydris und der Hydrographische Dienst OÖ sind **keine offiziell dokumentierten APIs**, ihr Format kann sich jederzeit ändern. Geprüft: Salzburg am 28.10.2026 (<https://www.salzburg.gv.at/wasser/hydro/grafiken/data.json>), Oberösterreich am 29.10.2026 (<https://hydro.ooe.gv.at/daten/internet/layers/5/index.json>). Fällt eine Quelle aus, zeigt die App die Werte der anderen weiter an. Welche Messstellen zu welchem See gehören, steht mit Stationsnummer und Koordinaten in [`src/daten/seen.ts`](src/daten/seen.ts).
@@ -146,6 +181,26 @@ Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Se
 | **API-Key nur auf dem Server** | Abweichung vom Kompendium, siehe Technische Details |
 | **Themen aus Modul 06–08 erst in ESA 3** | ESA 2 belegt die Module 01–05. Responsive Design, Barrierefreiheit nach WCAG, Lighthouse und das Deployment auf Vercel folgen in ESA 3. Ausnahmen (CI, Code Splitting) sind unter Technische Details begründet |
 
+## Sicherheit
+
+Die App hat keine Benutzerkonten und speichert keine personenbezogenen Daten. Schützenswert sind vor allem der Gemini-API-Key und das kostenlose Gemini-Kontingent: Ist es aufgebraucht, funktioniert die KI für alle nicht mehr, im ungünstigsten Fall gerade bei der Bewertung.
+
+| Angreifer | Risiko | Maßnahme | Restrisiko |
+|---|---|---|---|
+| Besucher\*in liest den Code im Browser | API-Key wird bekannt und auf unsere Kosten genutzt | Key nur auf dem Server (`GEMINI_API_KEY` ohne `VITE_`-Präfix, nur in `api/ki.ts` gelesen), siehe [Technische Details](#warum-der-api-key-nicht-im-browser-liegt) | Wer Zugriff auf das Vercel-Projekt hat, sieht den Key. Im Notfall in Google AI Studio einen neuen Key erzeugen |
+| Skript oder Person ruft `/api/ki` in einer Schleife auf | Gemini-Kontingent aufgebraucht, KI fällt für alle aus | **Tageskontingent:** 10 freie Anfragen pro Tag (Kalendertag in Wien), gezählt atomar in Upstash Redis, weil Functions keinen gemeinsamen Speicher haben. Danach `429` und nur noch mit Zugangscode. Ist Redis nicht erreichbar, gibt es keine freien Anfragen mehr (*fail closed*), der Zugangscode funktioniert weiter. Ungültige Anfragen zählen nicht | Die ersten 10 Anfragen eines Tages kann jede Person verbrauchen. Das ist gewollt, damit die App ohne Code ausprobiert werden kann. Die Bewertung ist über den Zugangscode abgesichert |
+| Person probiert Zugangscodes durch | unbegrenzte KI-Nutzung | Code aus 32 Byte Zufall (256 Bit). Auf dem Server liegt nur sein SHA-512-Hash, verglichen in konstanter Zeit (`timingSafeEqual`). Der Code steht nur im Abgabetext im Online-Campus | Wird der Code weitergegeben, sehen wir das am Verbrauch. Dann neuen Code erzeugen und den Hash in Vercel tauschen |
+| Person schickt sehr große Anfragen | hoher Verbrauch pro Anfrage | `api/ki.ts` lehnt mehr als 20 Nachrichten Verlauf oder 20.000 Zeichen ab (`400`/`413`), Antworten höchstens 2048 Tokens. Diese Grenzen setzt der Server, der Browser kann sie nicht ändern | – |
+| Person missbraucht die Proxys für die Landesdaten | Server ruft fremde Adressen auf | Die Proxys rufen nur ihre fest eingetragene Quell-URL auf, die Anfrage kann das Ziel nicht ändern | – |
+| Person gibt Anweisungen statt Daten in die Freitextfelder ein (Prompt Injection) | KI gibt falsche oder unpassende Antworten | Regeln für die KI in `utils/kiRegeln.ts`. Ob ein See passt, berechnet der Code, nicht die KI. Antworten werden als Text angezeigt, nie als HTML | Die KI kann trotzdem Unsinn schreiben. Antworten sind als KI-generiert gekennzeichnet |
+| Fremder Code über eine npm-Abhängigkeit | bekannte Sicherheitslücke oder unpassende Lizenz kommt in die App | `npm ci` installiert exakt den Stand aus `package-lock.json`. Die CI prüft `npm audit` (ab Stufe *high*) und die Lizenzen gegen eine Positivliste und speichert eine SBOM. Redis bewusst ohne npm-Paket | Noch unbekannte Lücken. Sie werden mit dem nächsten CI-Lauf nach ihrer Veröffentlichung sichtbar |
+| Versehentlicher Commit eines Geheimnisses | Key oder Code öffentlich im Repository | `.env` steht in `.gitignore`, `.env.example` enthält keine Werte. Der Zugangscode steht nirgends im Repository oder in Vercel | Einmal gepushte Geheimnisse bleiben in der Historie, dann sofort austauschen |
+| Ungeprüfte Änderung auf `main` | fehlerhafter oder unsicherer Code geht live | Ruleset: Merge nur per Pull Request mit Review der anderen Person und grünem CI-Check | – |
+
+Der Zugangscode wird im Browser nur im `sessionStorage` des Tabs gehalten, nie im `localStorage` und nie in der URL. Er geht über HTTPS im Header `X-KI-Zugangscode` an den Server.
+
+**Warum SHA-512 ohne Salt hier reicht:** Ein schneller Hash ist nur sicher, weil der Code 256 Bit Zufall enthält, ihn durchzuprobieren ist aussichtslos. Für ein von Menschen gewähltes Passwort wäre ein langsames Verfahren mit Salt nötig (Argon2, scrypt). Aus demselben Grund braucht es keine Sperre nach Fehlversuchen.
+
 ## Einsatz von AI-Tools
 
 ### In der Entwicklung
@@ -169,6 +224,7 @@ Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Se
 
 - **Anbieter und Modell:** Google Gemini, Modell `gemini-3.5-flash-lite` im kostenlosen Kontingent (15 Anfragen pro Minute, 500 pro Tag, laut Google AI Studio am 29.10.2026). `gemini-3.6-flash` hätte nur 20 Anfragen pro Tag erlaubt. Beide Modelle hielten in unseren Tests die KI-Regeln ein.
 - **Welche Daten an die KI gehen:** Auf der Detailseite die aktuellen Messwerte und die berechneten Klimakennzahlen. Im KI-Berater die Eingaben der Nutzer\*innen, die Messwerte der gewählten Region, die Wetterprognose für den Ausflugstag und beim Eissport die aktuelle Kälteserie. Es werden keine Konten angelegt und keine Eingaben gespeichert. Im kostenlosen Kontingent darf Google die Eingaben zur Verbesserung seiner Produkte verwenden, daher bittet die App, keine persönlichen Daten einzugeben.
+- **Tageskontingent:** Der Zähler in Upstash Redis speichert nur eine Zahl pro Tag und Umgebung (Schlüssel `ki:<Umgebung>:<Datum>`, läuft nach 48 Stunden ab). Keine IP-Adressen, keine Eingaben, keine Zugangscodes.
 - **Regeln für die KI** (`utils/kiRegeln.ts`): Sie interpretiert nur die mitgelieferten Zahlen, erfindet keine Messwerte oder Studien, schätzt fehlende Werte nicht und erklärt Eis nie für sicher. Bei Eis-Themen nennt sie den Pflichtsatz zur Freigabe durch die Gemeinde.
 - **Eignung im KI-Berater:** Ob ein See passt, berechnet der Code, nicht die KI: Baden ab 16 °C Wassertemperatur, Eissport ab 14 Tagen aktueller Kälteserie.
 - **Kennzeichnung und Bedienung:** Antworten erscheinen gestreamt und sind als **KI-generiert** gekennzeichnet. Sie lassen sich abbrechen, erneut anfordern und kopieren. Fehler erscheinen als verständliche Meldung, nie als roher Text der API.
@@ -208,10 +264,18 @@ Open-Meteo rechnet lange Zeiträume und mehrere Variablen als mehrere Anfragen a
 
 ### Qualitätssicherung und vorgezogene Themen aus ESA 3
 
-- **CI:** Bei jedem Push auf `main` und jedem Pull Request prüft GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) den Code mit `npm ci`, `npm run lint`, `npm test` und `npm run build` (inklusive TypeScript-Prüfung). CI/CD ist Thema von Kompendium Modul 07 (ESA 3). Wir haben es vorgezogen, damit jeder Pull Request automatisch geprüft wird.
+- **CI:** Bei jedem Push auf `main` und jedem Pull Request prüft GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) den Code mit `npm ci`, `npm run lint`, `npm test` und `npm run build` (inklusive TypeScript-Prüfung). In ESA 3 dazugekommen: Lizenzprüfung, `npm audit` und eine SBOM als Artefakt des Laufs (siehe Sicherheit und Nutzungsrechte). CI/CD ist Thema von Kompendium Modul 07 (ESA 3). Wir haben es vorgezogen, damit jeder Pull Request automatisch geprüft wird.
 - **Code Splitting:** `React.lazy` lädt die Diagrammgrafik mit Recharts erst auf der Detailseite, wenn ihr Bereich sichtbar wird und Klimadaten vorliegen. Erklärung und Datentabelle stehen unabhängig davon bereit. Die Grafik behält während des Ladens ihre Höhe von 320 px.
-- **Node.js ab 22.18** ist nötig, weil die Tests TypeScript-Dateien direkt mit `node --test` ausführen (in der CI: Node 24).
+- **Node.js ab 22.18** ist nötig, weil die Tests TypeScript-Dateien direkt mit `node --test` ausführen. In ESA 3 verwenden lokal, in der CI und auf Vercel alle Node 26.
 
 ### Ausblick auf ESA 3
 
 ESA 3 baut auf dieser App auf. Geplant sind das Deployment auf Vercel mit dem API-Key als Umgebungsvariable (`vercel.json` mit SPA-Rewrite liegt schon bereit), Responsive Design ab 320 px, Barrierefreiheit nach WCAG 2.2 mit Lighthouse-Messung und Code Splitting für mindestens zwei Seiten. Auf die zunächst als Option genannte Landkarte der Seen verzichten wir: Sie kostet Performance und bräuchte eine eigene Tastaturbedienung, die barrierefreie Seenliste zeigt dieselben Informationen.
+
+## Nutzungsrechte
+
+© 2026 Peter Luckmann, Christoph Hauser. Alle Rechte vorbehalten. Das Repository ist zur Bewertung im Rahmen von SED502 öffentlich einsehbar. Eine Weiterverwendung ist nicht gestattet.
+
+Deshalb gibt es bewusst **keine LICENSE-Datei**. Die Nutzungsbedingungen von GitHub erlauben anderen GitHub-Nutzer\*innen bei öffentlichen Repositories trotzdem, den Code auf GitHub anzusehen und zu forken. Mehr erlaubt das nicht.
+
+**Fremder Code und fremde Daten:** Die App enthält Open-Source-Pakete unter MIT, ISC und BSD-3-Clause. Deren Lizenzen verlangen, dass Copyright-Vermerk und Lizenztext mitgeliefert werden. Das erledigt die Seite [`/lizenzen`](https://sed-502-esa-3-kohl.vercel.app/lizenzen) mit allen Lizenztexten, den Datenquellen samt Namensnennung und dem KI-Anbieter. Der Build erzeugt die Liste der Pakete aus `package-lock.json` (`scripts/lizenzen.ts`). Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz außerhalb der Positivliste hat (MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD). So kommt keine Copyleft-Lizenz wie die GPL unbemerkt dazu, die für unseren Code eine freie Lizenz verlangen würde.
