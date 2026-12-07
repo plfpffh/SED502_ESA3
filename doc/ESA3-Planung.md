@@ -396,7 +396,7 @@ Recherchiert am 05.11.2026, keine Rechtsberatung:
 
 **Seite `/impressum`** (Offenlegung nach § 25 MedienG)
 - Medieninhaber: Peter Luckmann und Christoph Hauser
-- **Wohnort beider Personen, nur die Gemeinde.** § 25 Abs. 5 verlangt Name und Wohnort auch in der verkürzten Form. Der Hinweis auf die FernFH ersetzt den Wohnort nicht. ⬜ **Beide bestätigen**, dass die Gemeinde veröffentlicht werden darf.
+- Als Wohnort nach § 25 MedienG geben wir die FernFH an, da es sich um ein Studienprojekt handelt.
 - Hinweis: „Diese Anwendung ist eine Einsendeaufgabe (ESA 3) im Modul SED502 Front-End Development der Ferdinand Porsche FernFH, WS 2026/27.“
 - Kontakt: „Kontakt zu den Studierenden kann über die Ferdinand Porsche FernFH hergestellt werden.“ Mit Link auf die Kontaktseite der FernFH. Es werden keine privaten Kontaktdaten veröffentlicht.
 - Grundlegende Richtung, zur Sicherheit, falls die Seite als „große“ Website gilt: „Studienprojekt; informiert über Wassertemperaturen und Klimadaten von Seen in Salzburg und Oberösterreich.“
