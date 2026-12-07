@@ -113,15 +113,21 @@ a {
   font-weight: 700;
 }
 
+/* Navigation mobil: drei kurze Einträge passen ab 320 px in eine Zeile, deshalb kein Hamburger-Menü.
+   flex-wrap fängt große Schrift und starken Zoom ab. Das Polster macht jeden Link mindestens 44 px hoch
+   (Touch-Ziel, WCAG 2.2 verlangt 24 × 24 px, 2.5.8), der sichtbare Abstand bleibt bei 16 px. */
 .navigation {
   display: flex;
-  gap: 16px;
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0 -4px;
   padding: 0;
   list-style: none;
 }
 
 .navigation a {
+  display: block;
+  padding: 10px 4px;
   text-decoration: none;
 }
 

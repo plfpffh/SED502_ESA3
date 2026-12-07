@@ -2,6 +2,7 @@
  * Navigation.tsx – Hauptnavigation
  *
  * NavLink setzt bei der aktiven Seite automatisch aria-current="page".
+ * Mobil (ESA 3): kein Hamburger-Menü, die drei Einträge brechen bei Bedarf um, siehe .navigation in index.css.
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann

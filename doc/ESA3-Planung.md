@@ -228,6 +228,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 **Navigation und Layout**
 - `Navigation`: auf Mobil untereinander oder umbrechend, ab `min-width: 48rem` in einer Zeile. Ein Hamburger-Menü nur, wenn es nötig ist. Wenn ja, als `<button aria-expanded aria-controls>`, Escape schließt, der Fokus bleibt sinnvoll.
 - Touch-Ziele mind. 24 × 24 px (WCAG 2.2, 2.5.8).
+- ✅ Umgesetzt (07.12.2026): Kein Hamburger-Menü nötig. Die drei Einträge passen ab 320 px in eine Zeile, auf Mobil unter dem App-Namen (die Kopfzeile bricht um, von B). `flex-wrap` fängt große Schrift und Zoom ab. Jeder Link ist mindestens 44 px hoch. Geprüft bei 320 px und 160 px Breite.
 - `Layout`: Skip-Link „Zum Inhalt springen“ → `<main id="inhalt" tabIndex={-1}>`.
 
 **KI-Kontingent schützen (serverseitig):** Konzept unten
