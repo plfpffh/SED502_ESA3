@@ -349,7 +349,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Schlüssel `ki:<VERCEL_ENV>:<JJJJ-MM-TT>`. Er wird mit `INCR` atomar erhöht, auch wenn mehrere Anfragen gleichzeitig kommen, und läuft nach 48 h ab.
 - Preview und Produktion zählen getrennt.
 - Zugriff über die REST-API von Upstash mit `fetch` (`INCR` und `EXPIRE` in einem Pipeline-Aufruf), bewusst ohne npm-Paket: Es kommt keine Laufzeit-Abhängigkeit dazu, Lizenzbericht und SBOM bleiben unverändert, und Redis lässt sich in den Tests einfach nachbilden.
-- Die Upstash-Integration setzt je nach Version `KV_REST_API_URL`/`KV_REST_API_TOKEN` oder `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Der Code liest beide. ⬜ Beim Einrichten prüfen, welche Vercel setzt, und die andere Variante aus dem Code entfernen.
+- Die Upstash-Integration setzt je nach Version `KV_REST_API_URL`/`KV_REST_API_TOKEN` oder `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Der Code liest beide. ✅ Geprüft am 07.12.2026: Die Integration setzt `KV_REST_API_*` (dazu `KV_REST_API_READ_ONLY_TOKEN`, `KV_URL`, `REDIS_URL`). `UPSTASH_REDIS_REST_*` ist aus Code, Tests und `.env.example` entfernt. Redis-Datenbank in Frankfurt, mit Production und Preview verbunden.
 
 **Zugangscode**
 - **Erzeugen:** 32 Byte aus einem sicheren Zufallsgenerator, als base64url-Text (43 Zeichen):

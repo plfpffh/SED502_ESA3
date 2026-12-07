@@ -75,9 +75,10 @@ test('Tageslimit aus der Umgebungsvariable, sonst Standard', () => {
   assert.equal(leseTageslimit('0'), 0);
 });
 
-test('Redis-Zugang aus beiden Namensvarianten der Upstash-Integration', () => {
+test('Redis-Zugang aus den Variablen der Upstash-Integration (KV_REST_API_*)', () => {
   assert.deepEqual(leseRedisZugang({ KV_REST_API_URL: 'https://a.test/', KV_REST_API_TOKEN: 't' }), { url: 'https://a.test', token: 't' });
-  assert.deepEqual(leseRedisZugang({ UPSTASH_REDIS_REST_URL: 'https://b.test', UPSTASH_REDIS_REST_TOKEN: 'u' }), { url: 'https://b.test', token: 'u' });
+  // die frühere Namensvariante wird nicht mehr gelesen
+  assert.equal(leseRedisZugang({ UPSTASH_REDIS_REST_URL: 'https://b.test', UPSTASH_REDIS_REST_TOKEN: 'u' }), null);
   assert.equal(leseRedisZugang({ KV_REST_API_URL: 'https://a.test' }), null);
   assert.equal(leseRedisZugang({}), null);
 });
