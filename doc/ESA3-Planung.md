@@ -203,6 +203,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Mit dem KI-Kontingent ebenso:
   - `KI_ZUGANGSCODE_SHA512` und optional `KI_TAGESLIMIT` eintragen
   - Upstash Redis über *Storage / Marketplace* verbinden; die Integration setzt die Redis-Variablen selbst. M08 bewertet „Umgebungsvariablen korrekt“.
+- ✅ Eingetragen und auf der Live-URL getestet (07.12.2026, A): 10 Fragen ohne Code beantwortet, bei der 11. erscheint das Freischalt-Formular, der Zugangscode wird akzeptiert, ein falscher Code ergibt `403`. Die Punkte in der Checkliste (Abschnitt 9) bleiben offen, bis sie am Abgabetag mit dem Code aus dem Abgabetext wiederholt sind.
 - **Region der Functions:** `vercel.json` → `"regions": ["fra1"]`. Der Standard ist die US-Ostküste. Frankfurt ist näher an den Landesquellen und verringert das Risiko, dass sie Anfragen aus dem Ausland sperren.
 - **Node-Version:** `engines` von `">=22.18"` auf eine feste Hauptversion ändern. Bei `>=` schreibt Vercel eine Warnung ins Build-Log, und M08 3.4 gibt bei Build-Warnungen nur halbe Punkte.
   - M01 verlangt die LTS-Version. Seit 28.10.2026 ist das **Node 26** (Active LTS), Node 24 ist nur noch Maintenance LTS. A entwickelt lokal mit Node 26.
