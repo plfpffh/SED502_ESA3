@@ -30,3 +30,5 @@ dist-ssr
 
 # Vercel CLI (lokale Projektverknüpfung von "vercel dev")
 .vercel
+# SBOM aus der CI (npm sbom), wird nicht committet
+sbom.cdx.json
