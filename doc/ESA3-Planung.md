@@ -246,6 +246,11 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Seite `/lizenzen` (lazy), verlinkt in der Fußzeile
 
 **Eigene Seiten responsive und barrierefrei:** siehe Tabelle oben, Definition of Done in Abschnitt 5
+- ✅ Seenliste, 404 und `/lizenzen` am 07.12.2026 geprüft (A, headless Chrome, hell und dunkel):
+  - kein horizontaler Scrollbalken bei 320, 768 und 1280 px und bei 200 % Zoom, auf `/lizenzen` auch mit allen Lizenztexten aufgeklappt
+  - Tab-Reihenfolge folgt der Lesereihenfolge (Skip-Link, Navigation, Filter, Seen), jeder Tab-Stopp hat den sichtbaren Fokusrahmen
+  - genau eine `h1`, Überschriften lückenlos, Seitentitel gesetzt
+  - offen: Kontraste und axe/WAVE laufen über das Audit von B (`doc/accessibility-audit.md`)
 
 **README:**
 - Live-URL
