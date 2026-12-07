@@ -196,6 +196,27 @@ a {
   max-inline-size: 100%;
 }
 
+/* Touch-Ziele (WCAG 2.2, 2.5.8: mind. 24 × 24 px). Auswahllisten wie im KI-Berater-Formular, damit beide Formulare
+   gleich aussehen; der Regler bekommt eine höhere Greiffläche, der Knopf die Höhe der Auswahllisten. */
+.filter select {
+  padding: 8px;
+  border: 1px solid var(--rand-bedienelement);
+  border-radius: 4px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+}
+
+.filter input[type='range'] {
+  block-size: 1.5rem;
+}
+
+.filter button {
+  min-block-size: 2.75rem;
+  padding-inline: 12px;
+  font: inherit;
+}
+
 .filter__feld > label {
   font-size: 0.9rem;
   font-weight: 600;
