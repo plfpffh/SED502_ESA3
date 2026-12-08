@@ -203,6 +203,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Mit dem KI-Kontingent ebenso:
   - `KI_ZUGANGSCODE_SHA512` und optional `KI_TAGESLIMIT` eintragen
   - Upstash Redis über *Storage / Marketplace* verbinden; die Integration setzt die Redis-Variablen selbst. M08 bewertet „Umgebungsvariablen korrekt“.
+- ✅ Eingetragen und auf der Live-URL getestet (07.12.2026, A): 10 Fragen ohne Code beantwortet, bei der 11. erscheint das Freischalt-Formular, der Zugangscode wird akzeptiert, ein falscher Code ergibt `403`. Die Punkte in der Checkliste (Abschnitt 9) bleiben offen, bis sie am Abgabetag mit dem Code aus dem Abgabetext wiederholt sind.
 - **Region der Functions:** `vercel.json` → `"regions": ["fra1"]`. Der Standard ist die US-Ostküste. Frankfurt ist näher an den Landesquellen und verringert das Risiko, dass sie Anfragen aus dem Ausland sperren.
 - **Node-Version:** `engines` von `">=22.18"` auf eine feste Hauptversion ändern. Bei `>=` schreibt Vercel eine Warnung ins Build-Log, und M08 3.4 gibt bei Build-Warnungen nur halbe Punkte.
   - M01 verlangt die LTS-Version. Seit 28.10.2026 ist das **Node 26** (Active LTS), Node 24 ist nur noch Maintenance LTS. A entwickelt lokal mit Node 26.
@@ -246,6 +247,11 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Seite `/lizenzen` (lazy), verlinkt in der Fußzeile
 
 **Eigene Seiten responsive und barrierefrei:** siehe Tabelle oben, Definition of Done in Abschnitt 5
+- ✅ Seenliste, 404 und `/lizenzen` am 07.12.2026 geprüft (A, headless Chrome, hell und dunkel):
+  - kein horizontaler Scrollbalken bei 320, 768 und 1280 px und bei 200 % Zoom, auf `/lizenzen` auch mit allen Lizenztexten aufgeklappt
+  - Tab-Reihenfolge folgt der Lesereihenfolge (Skip-Link, Navigation, Filter, Seen), jeder Tab-Stopp hat den sichtbaren Fokusrahmen
+  - genau eine `h1`, Überschriften lückenlos, Seitentitel gesetzt
+  - offen: Kontraste und axe/WAVE laufen über das Audit von B (`doc/accessibility-audit.md`)
 
 **README:**
 - Live-URL
@@ -350,7 +356,7 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 - Schlüssel `ki:<VERCEL_ENV>:<JJJJ-MM-TT>`. Er wird mit `INCR` atomar erhöht, auch wenn mehrere Anfragen gleichzeitig kommen, und läuft nach 48 h ab.
 - Preview und Produktion zählen getrennt.
 - Zugriff über die REST-API von Upstash mit `fetch` (`INCR` und `EXPIRE` in einem Pipeline-Aufruf), bewusst ohne npm-Paket: Es kommt keine Laufzeit-Abhängigkeit dazu, Lizenzbericht und SBOM bleiben unverändert, und Redis lässt sich in den Tests einfach nachbilden.
-- Die Upstash-Integration setzt je nach Version `KV_REST_API_URL`/`KV_REST_API_TOKEN` oder `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Der Code liest beide. ⬜ Beim Einrichten prüfen, welche Vercel setzt, und die andere Variante aus dem Code entfernen.
+- Die Upstash-Integration setzt je nach Version `KV_REST_API_URL`/`KV_REST_API_TOKEN` oder `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Der Code liest beide. ✅ Geprüft am 07.12.2026: Die Integration setzt `KV_REST_API_*` (dazu `KV_REST_API_READ_ONLY_TOKEN`, `KV_URL`, `REDIS_URL`). `UPSTASH_REDIS_REST_*` ist aus Code, Tests und `.env.example` entfernt. Redis-Datenbank in Frankfurt, mit Production und Preview verbunden.
 
 **Zugangscode**
 - **Erzeugen:** 32 Byte aus einem sicheren Zufallsgenerator, als base64url-Text (43 Zeichen):

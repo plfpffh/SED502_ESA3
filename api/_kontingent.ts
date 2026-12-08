@@ -97,12 +97,13 @@ export function leseTageslimit(wert: string | undefined): number {
 }
 
 /**
- * Zugangsdaten für Redis aus den Umgebungsvariablen. Die Upstash-Integration von Vercel setzt je nach Version
- * KV_REST_API_URL/KV_REST_API_TOKEN oder UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN, deshalb werden beide gelesen.
+ * Zugangsdaten für Redis aus den Umgebungsvariablen, so benannt, wie die Upstash-Integration von Vercel sie setzt
+ * (geprüft am 07.12.2026). KV_REST_API_READ_ONLY_TOKEN, KV_URL und REDIS_URL setzt sie auch, wir brauchen sie nicht:
+ * Der Zähler schreibt (INCR) und geht über die REST-API, nicht über das Redis-Protokoll.
  */
 export function leseRedisZugang(env: Record<string, string | undefined>): RedisZugang | null {
-  const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
-  const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  const url = env.KV_REST_API_URL;
+  const token = env.KV_REST_API_TOKEN;
   return url && token ? { url: url.replace(/\/+$/, ''), token } : null;
 }
 
