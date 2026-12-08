@@ -23,7 +23,7 @@ test('Standardtitel stimmt mit index.html überein', () => {
 
 test('jede Seite setzt ihren Titel mit useSeitentitel', () => {
   const ordner = join(import.meta.dirname, '..', 'src', 'seiten');
-  for (const datei of ['Startseite.tsx', 'Seenliste.tsx', 'SeeDetail.tsx', 'KiBerater.tsx', 'NichtGefunden.tsx']) {
+  for (const datei of ['Startseite.tsx', 'Seenliste.tsx', 'SeeDetail.tsx', 'KiBerater.tsx', 'NichtGefunden.tsx', 'Lizenzen.tsx']) {
     const text = readFileSync(join(ordner, datei), 'utf8');
     assert.match(text, /useSeitentitel\(/, `${datei} ruft useSeitentitel nicht auf`);
   }

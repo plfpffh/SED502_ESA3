@@ -1,4 +1,5 @@
 # CI nach Kompendium Modul 07, Abschnitt 3.2: Lint, Tests und Build bei jedem Push und Pull Request auf main.
+# Ergänzt in ESA 3: Lizenzprüfung, npm audit und SBOM.
 # Abweichung: Node 26 statt 20. Node 26 ist die aktuelle LTS-Version (Modul 01, Abschnitt 1.2) und dieselbe wie auf Vercel
 # und in package.json (engines). Außerdem führen die Tests (node --test *.ts) TypeScript direkt aus, das kann Node erst ab 22.18.
 name: CI
@@ -29,6 +30,25 @@ jobs:
 
       - name: Abhängigkeiten installieren
         run: npm ci
+
+      # Lizenzen der Laufzeit-Abhängigkeiten nur aus der Positivliste, src/daten/lizenzen.json passt zum Lockfile
+      # (Planung: Konzept Lizenzen und Nutzungsrechte; scripts/lizenzen.ts)
+      - name: Lizenzen prüfen
+        run: npm run lizenzen:pruefen
+
+      # bekannte Sicherheitslücken ab Stufe high in den Laufzeit-Abhängigkeiten lassen den Lauf fehlschlagen
+      - name: Sicherheitsprüfung
+        run: npm audit --omit=dev --audit-level=high
+
+      # Stückliste der Laufzeit-Abhängigkeiten (SBOM, CycloneDX), als Artefakt des Laufs gespeichert
+      - name: SBOM erzeugen
+        run: npm sbom --omit dev --sbom-format cyclonedx > sbom.cdx.json
+
+      - name: SBOM speichern
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.cdx.json
 
       - name: Lint
         run: npm run lint

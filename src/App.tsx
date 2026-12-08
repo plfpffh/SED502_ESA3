@@ -20,6 +20,7 @@ const SeeDetail = lazy(() => import('./seiten/SeeDetail'));
 const KiBerater = lazy(() => import('./seiten/KiBerater'));
 const Impressum = lazy(() => import('./seiten/Impressum'));
 const Datenschutz = lazy(() => import('./seiten/Datenschutz'));
+const Lizenzen = lazy(() => import('./seiten/Lizenzen'));
 const NichtGefunden = lazy(() => import('./seiten/NichtGefunden'));
 
 export default function App(): React.JSX.Element {
@@ -32,6 +33,7 @@ export default function App(): React.JSX.Element {
         <Route path="berater" element={<KiBerater />} />
         <Route path="impressum" element={<Impressum />} />
         <Route path="datenschutz" element={<Datenschutz />} />
+        <Route path="lizenzen" element={<Lizenzen />} />
         <Route path="*" element={<NichtGefunden />} />
       </Route>
     </Routes>

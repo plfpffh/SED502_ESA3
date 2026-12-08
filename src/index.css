@@ -689,6 +689,54 @@ select:disabled {
   font-size: 0.875rem;
 }
 
+/* Lizenzen: Pakete mit aufklappbarem Lizenztext, Wikipedia-Artikel als umbrechende Liste */
+.lizenzen__pakete {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lizenzen__pakete li {
+  border-bottom: 1px solid var(--rand);
+}
+
+.lizenzen__pakete summary {
+  padding-block: 8px;
+  color: var(--akzent);
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.lizenzen__lizenz {
+  color: var(--text-leise);
+  font-weight: 400;
+}
+
+.lizenzen__text {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  background: var(--flaeche);
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lizenzen__artikel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.lizenzen__artikel a {
+  display: inline-block;
+  padding-block: 2px;
+}
+
 @media (min-width: 48rem) {
   #root {
     padding-inline: 1.5rem;
