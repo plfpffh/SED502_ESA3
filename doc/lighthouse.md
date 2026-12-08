@@ -98,6 +98,16 @@ Die größere Detailseite enthält nun den Rahmen und die Tabelle. Bei einem zun
 
 `npm run build`, `npm run lint` und alle 196 vorhandenen Tests sind erfolgreich. Die oben dokumentierten Lighthouse-Scores gehören weiterhin zur Ausgangsmessung auf Produktion. Eine erneute Live-Messung folgt nach dem Deployment dieser Änderungen.
 
+### Nachbesserung nach der lokalen Vorabmessung am 08.12.2026
+
+Auf der mobilen Attersee-Seite ergab die temporäre Vorabmessung CLS 0,211. Der kurze Ladehinweis für die Wassertemperaturen wurde durch die Messstellenkarten ersetzt und verschob dabei den Klimatrend nach unten.
+
+Die Messstellenkarten werden jetzt bereits während des Ladens angezeigt. Unsichtbare, für Screenreader ausgeblendete Referenztexte reservieren Platz für Ladehinweis, Messwerte und fehlende Zeitpunkte. Die Werte werden anschließend in denselben Bereich eingesetzt. Bei 24 Browserprüfungen mit 320, 412, 768 und 1280 px, normaler und doppelter Schriftgröße sowie vorhandenen, fehlenden und gemischten Messwerten blieb die Position des Klimatrends unverändert.
+
+Bei den wiederholten Desktop-Vorabmessungen antwortete Open-Meteo mit HTTP 429. Die Kontrollmessungen verwenden deshalb mindestens 65 Sekunden Abstand zwischen den Starts der Detailseiten-Läufe. Der vorhandene historische Browsercache wird bei einem regulären Wiederbesuch genutzt. Frische Lighthouse-Profile fragen die Daten erneut ab. Open-Meteo zählt lange Abfragezeiträume als mehrere API-Aufrufe und begrenzt das kostenlose Kontingent. Der Testabstand berücksichtigt diese Belastung. [Open-Meteo-Abrechnung und Limits](https://open-meteo.com/en/pricing)
+
+Die lokalen Kontrollberichte liegen temporär außerhalb des Repositorys. Die Scores der ursprünglichen Produktionsmessung bleiben in diesem Dokument als Ausgangswerte erhalten. Die Abschlussmessung erfolgt nach dem Deployment.
+
 ## Screenshots
 
 Die Screenshots zeigen jeweils Lauf 2 der Attersee-Detailseite mit den beiden Kategorie-Scores. Beide Läufe haben den jeweiligen Performance-Median. LCP, TBT und CLS in der Mediantabelle können aus anderen Läufen stammen.
