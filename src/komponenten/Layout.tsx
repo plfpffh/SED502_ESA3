@@ -5,13 +5,15 @@
  * Der Skip-Link ganz oben führt Tastaturnutzer*innen an der Navigation vorbei direkt zum Inhalt (Kompendium M06 5.3).
  * tabIndex={-1} macht main per Link fokussierbar, ohne es in die Tab-Reihenfolge aufzunehmen.
  * Suspense zeigt die Ladeanzeige, solange eine per React.lazy geladene Seite nachgeladen wird (siehe App.tsx).
+ * Die Fußzeile verlinkt Impressum und Datenschutz auf jeder Seite (Planung: Rechtliches). Als zweite Navigation
+ * hat sie einen eigenen aria-label, damit Screenreader sie von der Hauptnavigation unterscheiden (M01 2.2).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann
  */
 
 import { Suspense } from 'react';
-import { Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import Ladeanimation from './Ladeanimation';
 import Navigation from './Navigation';
 
@@ -34,6 +36,16 @@ export default function Layout(): React.JSX.Element {
         <p>
           Daten: Hydris Salzburg, Hydrographischer Dienst Oberösterreich, Open-Meteo. Studienprojekt SED502, FernFH.
         </p>
+        <nav aria-label="Rechtliches">
+          <ul className="fusszeile__links">
+            <li>
+              <NavLink to="/impressum">Impressum</NavLink>
+            </li>
+            <li>
+              <NavLink to="/datenschutz">Datenschutz</NavLink>
+            </li>
+          </ul>
+        </nav>
       </footer>
     </>
   );
