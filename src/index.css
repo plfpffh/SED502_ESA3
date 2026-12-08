@@ -496,6 +496,18 @@ select:disabled {
   color: var(--akzent);
 }
 
+.messwert {
+  display: grid;
+}
+
+.messwert > span {
+  grid-area: 1 / 1;
+}
+
+.messwert__reserve {
+  visibility: hidden;
+}
+
 .messstellen {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

@@ -7,10 +7,6 @@ export default function Datenschutz(): React.JSX.Element {
   return (
     <>
       <h1>Datenschutzerklärung</h1>
-      <p>
-        <strong>Entwurf.</strong> Kontaktweg, Rechtsgrundlagen sowie die konkreten Speicherfristen und
-        Übermittlungsgrundlagen der eingesetzten Dienste werden vor der Veröffentlichung geprüft und ergänzt.
-      </p>
 
       <section>
         <h2>Verantwortliche</h2>
@@ -39,6 +35,9 @@ export default function Datenschutz(): React.JSX.Element {
           sowie die abgefragten Wettergrößen und Zeiträume. Für die Schweiz gibt es einen
           Angemessenheitsbeschluss der EU.
         </p>
+        <p>
+          Diese Abrufe erfolgen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, die Wetterprognosen und Klimaauswertungen des Studienprojekts bereitzustellen. Die Abfrageparameter beschränken sich auf die festen Koordinaten und Höhen der Seen sowie die erforderlichen Wettergrößen und Zeiträume.
+        </p>
         <p><a href="https://open-meteo.com/en/terms">Nutzungsbedingungen und Datenschutz von Open-Meteo</a></p>
       </section>
 
@@ -50,6 +49,9 @@ export default function Datenschutz(): React.JSX.Element {
           See- und Wetterdaten an die Gemini API. Für eine KI-Einschätzung auf der See-Detailseite
           übermittelt der Server die Mess- und Klimadaten des jeweiligen Sees.
           Bitte gib keine persönlichen oder vertraulichen Informationen in die Freitextfelder ein.
+        </p>
+        <p>
+          Die Verarbeitung zur Erstellung der KI-Antwort erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, dir die angeforderte Empfehlung oder Einschätzung auf Basis der vorhandenen See- und Wetterdaten bereitzustellen. Bei der Interessenabwägung berücksichtigen wir, dass Daten erst auf deine ausdrückliche Anforderung übermittelt werden. Außerdem sind die Freitextfelder optional, und die App fordert dich auf, persönliche Angaben zu vermeiden.
         </p>
         <p>
           Die App speichert Fragen und Antworten für die Anzeige im laufenden Seitenzustand. Google kann

@@ -44,6 +44,9 @@ export default function Layout(): React.JSX.Element {
             <li>
               <NavLink to="/datenschutz">Datenschutz</NavLink>
             </li>
+            <li>
+              <NavLink to="/lizenzen">Lizenzen und Datenquellen</NavLink>
+            </li>
           </ul>
         </nav>
       </footer>
