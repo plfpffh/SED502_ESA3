@@ -7,10 +7,6 @@ export default function Datenschutz(): React.JSX.Element {
   return (
     <>
       <h1>Datenschutzerklärung</h1>
-      <p>
-        <strong>Entwurf.</strong> Kontaktweg, Rechtsgrundlagen sowie die konkreten Speicherfristen und
-        Übermittlungsgrundlagen der eingesetzten Dienste werden vor der Veröffentlichung geprüft und ergänzt.
-      </p>
 
       <section>
         <h2>Verantwortliche</h2>
