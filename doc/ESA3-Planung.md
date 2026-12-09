@@ -493,7 +493,7 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 
 ## 9. Checkliste vor Abgabe
 
-**Prüfstand 09.12.2026:** Die Abschlussprüfungen beziehen sich auf den veröffentlichten Stand `8980fb0` nach PR #15. Alle 24 Lighthouse-Läufe erfüllen die Punktvorgaben. Der axe-Audit umfasst 108 Zustände ohne bestätigte Verstöße, ergänzt um Tastatur-, Reflow- und API-Prüfungen. Nachweise stehen in [lighthouse.md](lighthouse.md) und [accessibility-audit.md](accessibility-audit.md). Die privaten Vercel-Prüfungen, persönliche Screenreader- und gegenseitige Tests sowie die ausdrücklich für den Abgabetag vorgesehenen Kontrollen bleiben offen. Die ursprünglichen Anforderungs- und Ausgangsstandtabellen weiter oben dokumentieren die Planung.
+**Prüfstand 09.12.2026:** Die Abschlussprüfungen beziehen sich auf den veröffentlichten Stand `8980fb0` nach PR #15. Alle 24 Lighthouse-Läufe erfüllen die Punktvorgaben. Der axe-Audit umfasst 108 Zustände ohne bestätigte Verstöße, ergänzt um Tastatur-, Reflow- und API-Prüfungen. Nachweise stehen in [lighthouse.md](lighthouse.md) und [accessibility-audit.md](accessibility-audit.md). Die privaten Vercel-Prüfungen, gegenseitige Tests sowie die ausdrücklich für den Abgabetag vorgesehenen Kontrollen bleiben offen. Die ursprünglichen Anforderungs- und Ausgangsstandtabellen weiter oben dokumentieren die Planung.
 
 - [ ] Alle Punkte der Checkliste aus ESA 2 weiterhin erfüllt
 - [ ] Live-URL erreichbar. **Am Abgabetag im Inkognito-Fenster** prüfen, auch Unterseiten direkt aufrufen und neu laden.

@@ -3072,7 +3072,6 @@
     ]
   },
   "remainingManualChecks": [
-    "Bedienung und Ansagen mit tatsächlichem Screenreader",
     "Gegenseitiger Tastaturtest durch beide Gruppenmitglieder",
     "Vercel-Build-Log und private Einstellungen durch Person A",
     "Redis-Ausfall auf geschützter Preview durch Person A",
