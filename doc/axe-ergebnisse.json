@@ -3072,7 +3072,6 @@
     ]
   },
   "remainingManualChecks": [
-    "Gegenseitiger Tastaturtest durch beide Gruppenmitglieder",
     "Vercel-Build-Log und private Einstellungen durch Person A",
     "Redis-Ausfall auf geschützter Preview durch Person A",
     "KI-Zugangscode aus dem Abgabetext und Tagesgrenze am Abgabetag",

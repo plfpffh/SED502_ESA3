@@ -60,7 +60,6 @@ Die beiden echten Gemini-Testanfragen enthielten keine persönlichen Angaben. Di
 
 ### Noch manuell zu erledigen
 
-- **Gegenseitiger Test:** Beide Gruppenmitglieder prüfen die Seiten der anderen Person bei 320 px und ausschließlich mit Tastatur. Die automatisierte Browserbedienung ersetzt diesen persönlichen Test nicht.
 - **Person A:** Das private Vercel-Build-Log auf Warnungen prüfen und den Redis-Ausfall auf einer geschützten Preview wie geplant testen. Öffentlicher Deploymentstatus und GitHub-CI wurden bereits geprüft. Die privaten Vercel-Einstellungen wurden dabei nicht eingesehen.
 - **Am Abgabetag:** Live-URL und direkte Unterseiten im Inkognito-Fenster erneut prüfen. Die Tagesgrenze und den tatsächlichen KI-Zugangscode aus dem Abgabetext testen. A hat diesen Kontingentablauf bereits am 07.12.2026 geprüft, laut Planung erfolgt die Wiederholung am Abgabetag.
 - **Dokumentation und Abgabe:** Jede Person ergänzt ihren persönlichen Rückblick mit höchstens 200 Wörtern und committet ihn selbst. Beide prüfen ihre eigenen AI-Angaben auf den ESA-3-Bezug und konkrete Beispiele für übernommenen, verworfenen oder angepassten Output. Der neue Eintrag für Person B ist bereits enthalten. Danach Abgabetext und URLs kontrollieren.
@@ -144,4 +143,5 @@ Die folgenden Punkte beschreiben den Zwischenstand vom 28.11.2026. Ihr aktueller
 
 - Nach den weiteren Änderungen von Person A die ergänzten Seiten, Navigation und Footer erneut prüfen. Die geplante Lizenzseite und die Footer-Links zu den rechtlichen Seiten waren im geprüften Stand noch nicht vorhanden.
 - Den Abschlussaudit auf dem fertig deployten Stand durchführen. Dazu die fertigen Seiten in axe DevTools oder WAVE öffnen und die manuell zu prüfenden Punkte bewerten.
-- Die gegenseitigen Tests durch beide Personen stehen noch aus. Dieser Zwischenstand umfasst automatisierte axe-Prüfungen, rechnerische Kontrastprüfung, visuelle Kontrolle des Diagramms und Browsersteuerung per Tastatur.
+
+Dieser Zwischenstand umfasst automatisierte axe-Prüfungen, rechnerische Kontrastprüfung, visuelle Kontrolle des Diagramms und Browsersteuerung per Tastatur.
