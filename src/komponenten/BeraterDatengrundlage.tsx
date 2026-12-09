@@ -1,6 +1,8 @@
 /**
  * BeraterDatengrundlage.tsx – Lade- und Fehlerzustand der Daten, auf denen die KI-Empfehlung beruht
  *
+ * Die Wetterdaten stehen mit verlinkter Quelle und Lizenz direkt beim Text (doc/datenlizenzen.md, Open-Meteo).
+ *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Christoph Hauser
  */
@@ -37,6 +39,8 @@ export default function BeraterDatengrundlage({
           <p>
             Als Datengrundlage dienen die Wassertemperaturen der letzten verfügbaren Messwerte und die Vorhersage der
             Lufttemperaturen für den ausgewählten Ausflugstag, für Eissport zusätzlich die aktuelle Kälteserie bis gestern.
+            Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo.com</a> unter{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.
           </p>
         </>
       )}
