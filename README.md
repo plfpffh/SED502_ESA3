@@ -27,6 +27,12 @@ Die App zeigt für 14 Seen im Salzburger Seenland und im Salzkammergut die **akt
 
 **Fehlt ein Messwert**, wird der See nicht ausgeblendet, sondern mit „Wert aktuell nicht vorhanden“ angezeigt und steht am Ende der Liste. Sonst entstünde der Eindruck, er erfülle den Filter nicht.
 
+## Ansichten
+
+![Startseite am Desktop mit Navigation, drei Themenbereichen und Quellenhinweisen, 1280 px](doc/screenshots/app-start-desktop-2026-12-09.png)
+
+![Startseite auf Mobilgeräten mit untereinander angeordneten Themenbereichen und rechtlichen Footer-Links, 320 px](doc/screenshots/app-start-mobil-2026-12-09.png)
+
 ## Installation und Start
 
 Voraussetzung: **Node.js 26** (wie auf Vercel und in der CI, siehe `engines` in `package.json`).
@@ -61,7 +67,7 @@ npm run lizenzen:pruefen  # nur prüfen, ob der Lizenzbericht aktuell ist (läuf
 Die App läuft auf **Vercel** (Hobby-Plan), verbunden mit diesem GitHub-Repository:
 
 - **Production:** jeder Merge auf `main` → <https://sed-502-esa-3-kohl.vercel.app/>
-- **Preview:** jeder Pull Request bekommt eine eigene Vorschau-URL, die Vercel im Pull Request verlinkt. So lässt sich eine Änderung vor dem Merge online prüfen.
+- **Preview:** jeder Pull Request bekommt eine eigene Vorschau-URL, die Vercel im Pull Request verlinkt. Die Vorschau ist mit Vercel-Login geschützt und wird von Person A geprüft. Der gegenseitige Code- und Darstellungsreview erfolgt lokal.
 
 Vercel erkennt Vite und führt `npm run build` aus. Die Funktionen in `api/` laufen als Vercel Functions mit Node.js 26.
 
@@ -85,25 +91,32 @@ Neue oder geänderte Variablen gelten erst nach einem neuen Deployment.
 
 Das Layout ist ab 320 px ausgelegt und verwendet gemeinsame Breakpoints bei 48 und 64 rem. Ein helles und ein dunkles Farbschema, gut sichtbare Fokusrahmen sowie ein Sprunglink erleichtern die Bedienung. Formularfelder sind mit den zugehörigen Fehlertexten verknüpft.
 
-Der Accessibility-Zwischenstand vom 28.11.2026 enthält 60 axe-Prüfungen auf sieben Seiten, jeweils bei 320 und 1280 px sowie in beiden Farbschemata. Dabei wurden keine bestätigten Verstöße festgestellt. 
-
+Die Abschlussprüfung vom 09.12.2026 umfasst **108 axe-Prüfungen auf acht Routen** bei 320, 768 und 1280 px im hellen und dunklen Farbschema. Es gab keine bestätigten Verstöße. Weitere 72 Darstellungsprüfungen mit vergrößerter Schrift und simuliertem Zoom-Reflow zeigten keinen horizontalen Überlauf. Sprunglink, Fokus, Formularfehler, Diagramm und Tabelle wurden per automatisierter Tastatursteuerung geprüft. Durchführung, SVG-Kontrastnachprüfung und noch offene persönliche Prüfungen stehen in [doc/accessibility-audit.md](doc/accessibility-audit.md).
 
 ## Performance
 
 Mit `React.lazy` werden die Seiten erst geladen, sobald sie aufgerufen werden. Die Recharts-Diagrammgrafik lädt erst, wenn ihr Bereich sichtbar ist und Klimadaten verfügbar sind. Erklärung und Datentabelle stehen schon vorher bereit.
 
-Während des Ladens bleiben im Grafikbereich 320 px Höhe reserviert. Der Hauptinhalt nimmt mindestens eine Bildschirmhöhe ein. Dadurch springt die Fußzeile beim Nachladen einer Seite weniger.
+Während des Ladens bleiben im Grafikbereich 320 px Höhe reserviert. Die Messstellenkarten stehen bereits vor dem Eintreffen der Werte an ihrem Platz. Textreserven verhindern Sprünge durch unterschiedlich lange Ladehinweise und fehlende Werte. Der Hauptinhalt nimmt mindestens eine Bildschirmhöhe ein.
 
-Die Bundle-Größen vor und nach der Optimierung sowie die lokalen Prüfungen sind in [doc/lighthouse.md](doc/lighthouse.md#performance) dokumentiert. Nach dem Deployment der Optimierungen folgt eine weitere Messung auf der Live-URL.
+Die Bundle-Größen, die umgesetzten Optimierungen und die Abschlussmessung auf der Live-URL sind in [doc/lighthouse.md](doc/lighthouse.md) dokumentiert. In allen 24 Abschlussläufen beträgt die Layoutverschiebung CLS 0.
 
+## Lighthouse-Abschlussmessung
 
-## Lighthouse-Ausgangsmessung
+Die Produktions-App wurde am **09.12.2026** auf vier Seiten jeweils dreimal mobil und am Desktop gemessen. Die Tabelle zeigt die Mediane. Die ESA-3-Vorgabe von mindestens 70 Punkten in beiden Kategorien wird überall erfüllt.
 
-Die Produktions-App wurde am 28.11.2026 auf vier Seiten jeweils dreimal mobil und am Desktop gemessen. Die Performance-Mediane liegen zwischen 93 und 99 auf Mobilgeräten und zwischen 75 und 100 am Desktop. Accessibility erreicht jeweils 100 Punkte. Messbedingungen, Einzelwerte und geplante Optimierungen stehen in [doc/lighthouse.md](doc/lighthouse.md).
+| Seite | Performance mobil | Performance Desktop | Accessibility beide Geräte |
+| --- | ---: | ---: | ---: |
+| Start | 100 | 100 | 100 |
+| Seenliste | 100 | 100 | 100 |
+| Attersee | 99 | 100 | 100 |
+| KI-Berater | 100 | 100 | 100 |
 
-![Attersee mobil, Lighthouse-Lauf 2 vom 28.11.2026 mit Performance 93 und Accessibility 100](doc/screenshots/lighthouse-attersee-mobil-2026-11-28.png)
+Messbedingungen, Einzelwerte, LCP, TBT und CLS sowie der Vergleich zur Ausgangsmessung stehen in [doc/lighthouse.md](doc/lighthouse.md). INP wurde in diesen Navigationsmessungen nicht erfasst.
 
-![Attersee Desktop, Lighthouse-Lauf 2 vom 28.11.2026 mit Performance 75 und Accessibility 100](doc/screenshots/lighthouse-attersee-desktop-2026-11-28.png)
+![Attersee mobil, Lighthouse-Lauf 2 vom 09.12.2026 mit Performance 99 und Accessibility 100](doc/screenshots/lighthouse-attersee-mobil-2026-12-09.png)
+
+![Attersee Desktop, Lighthouse-Lauf 2 vom 09.12.2026 mit Performance 100 und Accessibility 100](doc/screenshots/lighthouse-attersee-desktop-2026-12-09.png)
 
 ## Technologien
 
@@ -136,6 +149,17 @@ Hydris und der Hydrographische Dienst OÖ sind **keine offiziell dokumentierten 
 **Fachbegriffe:** Frosttag = Tagesminimum unter 0 °C, Eistag = Tagesmaximum unter 0 °C, Hitzetag = Tagesmaximum ab 30 °C. Winter = Dezember bis Februar, Hitzetage zählen im Sommer davor (Juni bis August). Alle Kennzahlen berechnet der Code, nie die KI.
 
 ## Aufgabenverteilung
+
+### ESA 3
+
+| Person | Beiträge |
+| --- | --- |
+| plfpffh (Person A) | Vercel-Deployment, Code Splitting der Seiten, Seitentitel, Navigation und Sprunglink, KI-Tageskontingent mit Redis und Zugangscode, Lizenzseite und Lizenzprüfung in der CI, eigene Komponenten |
+| cchhrriiss (Person B) | Grundlayout, Kontraste und Fokus, Formularvalidierung und KI-Freischaltung, Impressum und Datenschutz, Datenlizenzrecherche, Performance-Optimierung, Lighthouse und Accessibility-Audit samt Dokumentation, eigene Komponenten |
+
+Die [ESA-3-Planung](doc/ESA3-Planung.md) enthält die Aufgabenpakete und die Abgabecheckliste. Die gegenseitigen Reviews und die eigenen Rückblicke gehören zu den gemeinsamen Abschlussaufgaben.
+
+### Grundlage aus ESA 2
 
 Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Seite übernommen, damit beide Beiträge gleichwertig und in der Git-Historie erkennbar sind.
 
@@ -179,7 +203,7 @@ Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Se
 | **Badeeinschätzung wie in ESA 1** | ab 24 °C „warm“, ab 20 °C „angenehm“, ab 16 °C „frisch“, darunter „kalt“. Ab 16 °C gilt ein See im KI-Berater als zum Baden geeignet |
 | **Google Gemini als LLM** (28.10.2026) | kostenloses Kontingent. Kompendium Modul 05 empfiehlt Studierenden ohne Budget Google Gemini oder Anthropic |
 | **API-Key nur auf dem Server** | Abweichung vom Kompendium, siehe Technische Details |
-| **Themen aus Modul 06–08 erst in ESA 3** | ESA 2 belegt die Module 01–05. Responsive Design, Barrierefreiheit nach WCAG, Lighthouse und das Deployment auf Vercel folgen in ESA 3. Ausnahmen (CI, Code Splitting) sind unter Technische Details begründet |
+| **Themen aus Modul 06–08 in ESA 3** | ESA 2 belegt die Module 01–05. Responsive Design, Verbesserungen der Barrierefreiheit, Lighthouse und das Deployment auf Vercel wurden in ESA 3 ergänzt. Ausnahmen (CI, Code Splitting) sind unter Technische Details begründet |
 
 ## Sicherheit
 
@@ -210,11 +234,9 @@ Der Zugangscode wird im Browser nur im `sessionStorage` des Tabs gehalten, nie i
 | plfpffh | Claude Code (Anthropic, Claude Opus 5.5, September bis November 2026) | Pair Programming: Review, Refactoring, Ideenaustausch, Abgleich der Umsetzung mit Angabe und Kompendium Modul 01–05, Prüfung der aus ESA 1 übernommenen Dateien | Doku-Review: Prüfung, ob Planung und Aufgabenverteilung vollständig und ausgewogen sind |
 | plfpffh | Claude Code | Prüfung der Angabe-PDFs (ESA 02 und ESA 03) auf versteckte Textstellen, bevor sie mit der KI abgeglichen werden | Keine versteckten Textstellen gefunden. Weißer Text kommt nur als sichtbare Schrift auf farbigem Hintergrund vor (Titelbalken, Tabellenköpfe) |
 | plfpffh | Claude Code | Dokumentation: Dateiköpfe, Kommentare und README-Texte | Bewusster Teil der Qualitätssicherung, siehe unten |
-| cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand Oktober/November 2026 und GPT-6.2 Sol Stand November 2026) | Pair Programming (Review, Refactoring, Ideenaustausch, Beispielcode), Beantwortung von technischen Fragen, Fehlersuche, Initiale Erstellung für Tests, Teilweises Updaten vom PLANUNG.md und README.md, Erstellung der Prompts der KI-Einschätzung und des KI-Beraters | Alle generierten Inhalte wurden kritisch geprüft. Generierte Inhalte wurden anschließend manuell überarbeitet und/oder erweitert. |
-| cchhrriiss | Codex (OpenAI, GPT-6.2 Sol Stand November 2026) | Erstellen von vorläufigen KI-gestützten Accessibility-Audits (noch ohne axe oder WAVE) um die gemachten Änderungen zu bewerten. | Die KI hat einen entsprechenden Report erstellt. |
+| cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand Oktober/November/Dezember 2026 und GPT-6.2 Sol Stand November 2026) | Pair Programming (Review, Refactoring, Ideenaustausch, Beispielcode), Beantwortung von technischen Fragen, Fehlersuche, Initiale Erstellung für Tests, Teilweises Updaten vom PLANUNG.md und README.md, Erstellung der Prompts der KI-Einschätzung und des KI-Beraters | Alle generierten Inhalte wurden kritisch geprüft. Generierte Inhalte wurden anschließend manuell überarbeitet und/oder erweitert. |
 | cchhrriiss | Codex (OpenAI, GPT-6.2 Sol Stand November 2026) | Die Recherche zu den Datenlizenzen und den Datenschutzrechten wurde KI gestützt gemacht. Die Texte auf der Datenschutz Seite, wurden aus dieser Recherche KI-generiert. | Die Ergebnisse sind in den Dateien datenlizenzen.md und datenschutz-recherche.md enthalten. Texte für Datenschutzseite sind vorhanden. |
-| cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand November 2026) | Durchführen eines automatisierten vollständigen Lighthouse-Testlauf für mobil und Desktop. | Lighthouseergebnisse sind vorhanden und wurden manuell geprüft. |
-| cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand November 2026) | Accessibility-Zwischenprüfung mit axe-core und Tastatursteuerung im Chrome-Browser, rechnerische Nachprüfung der SVG-Kontraste. | Umfang und Ergebnisse stehen in doc/accessibility-audit.md und doc/axe-ergebnisse.json. |
+| cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand November und Dezember 2026) | Prüfungen der Webseite mit Lighthouse, axe-core, Browsersteuerung und API-Tests. Aktualisierung der Prüfberichte und Screenshots. Weiters wurde während der Entwicklung KI-gestützte Accessibility-Audits (noch ohne axe oder WAVE) gemacht, um die laufenden Änderungen zu bewerten. | Die Ergebnisse sind Dokumentiert und manuell geprüft. |
 
 **Warum die Angabe vorab geprüft wird:** Eine Angabe kann Text enthalten, der beim Lesen nicht auffällt, bei maschineller Verarbeitung aber wirkt, etwa weiße Schrift oder Kleinstschrift. Wird die Angabe ungeprüft einer KI zum Abgleich gegeben, könnte sie solche verdeckten Anforderungen umsetzen oder eine Prompt Injection auslösen. Deshalb wird jede Angabe zuerst auf solche Stellen untersucht.
 
@@ -268,9 +290,22 @@ Open-Meteo rechnet lange Zeiträume und mehrere Variablen als mehrere Anfragen a
 - **Code Splitting:** `React.lazy` lädt die Diagrammgrafik mit Recharts erst auf der Detailseite, wenn ihr Bereich sichtbar wird und Klimadaten vorliegen. Erklärung und Datentabelle stehen unabhängig davon bereit. Die Grafik behält während des Ladens ihre Höhe von 320 px.
 - **Node.js ab 22.18** ist nötig, weil die Tests TypeScript-Dateien direkt mit `node --test` ausführen. In ESA 3 verwenden lokal, in der CI und auf Vercel alle Node 26.
 
-### Ausblick auf ESA 3
+### Erweiterungen in ESA 3
 
-ESA 3 baut auf dieser App auf. Geplant sind das Deployment auf Vercel mit dem API-Key als Umgebungsvariable (`vercel.json` mit SPA-Rewrite liegt schon bereit), Responsive Design ab 320 px, Barrierefreiheit nach WCAG 2.2 mit Lighthouse-Messung und Code Splitting für mindestens zwei Seiten. Auf die zunächst als Option genannte Landkarte der Seen verzichten wir: Sie kostet Performance und bräuchte eine eigene Tastaturbedienung, die barrierefreie Seenliste zeigt dieselben Informationen.
+ESA 3 ergänzt das Vercel-Deployment mit serverseitigen Umgebungsvariablen, Responsive Design ab 320 px, Verbesserungen nach WCAG 2.2 und Code Splitting für alle Seiten. Dazu kommen der KI-Zugangsschutz sowie Impressum, Datenschutz und Lizenzen. Die Ergebnisse der Lighthouse- und axe-Prüfungen sind oben verlinkt. Auf die zunächst als Option genannte Landkarte verzichten wir, die Seenliste deckt die Auswahl der Seen bereits ab.
+
+## Persönlicher Rückblick
+
+### Peter Luckmann (Person A)
+
+<!-- Platzhalter für Peter -->
+
+### Christoph Hauser (Person B)
+
+In diesem Semester habe ich viel über das Entwickeln von Webanwendungen gelernt. Die Inhalte des Kurses selbst waren auch Großteiles Neuigkeiten für mich. Dazu zählen auch die Programmiersprachen JavaScript, TypeScript. Mit beiden hatte ich zwar schon kurz zu tun. Aber intensiv hatte ich mit denen noch nicht gearbeitet. Ich komme nämlich aus der Entwicklung von Industriellen Steuerungen, wo wir die Programmiersprachen C und IEC 61131-3 verwenden.  
+Sehr interessant war für mich war auch das gemeinsame Arbeiten im Team bei ESA 2 und ESA 3. In GitHub arbeiteten wir mit einem professionellen Workflow mit Entwicklungsbranches, Pull Requests und gegenseitigen Reviews. Weiteres verwendeten wir auch eine automatisierte Buildpipeline mit automatisierten Tests.  
+Viel gelernt habe ich auch bei der KI-gestützten Softwareentwicklung. Die praxisnahen ESA-Projekte erlaubten mir mit der Verwendung von KI in der Softwareentwicklung zu experimentieren. Einerseits wurde mir dabei die Mächtigkeit dieser Tools zum aktuellen Zeitpunkt umso mehr bewusst andererseits wurden mir auch die neuen Schwierigkeiten aufgezeigt, welche mit solchen Tools entstehen. (beispielsweise das Review von KI-generierten Inhalten).  
+Bezüglich Verbesserungen für ein zukünftiges Projekt: Ich würde in Zukunft Responsive Design und Barrierefreiheit schon früher ins Projekt mit einbinden, sodass nicht erst im nachhinein Verbesserungen am bestehenden Code gemacht werden müssen.
 
 ## Nutzungsrechte
 

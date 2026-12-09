@@ -182,7 +182,7 @@ Wie in ESA 2 gilt: **Jede Person macht ihre eigenen Seiten und Komponenten respo
 | Rahmen | Navigation mobil, Skip-Link im Layout | – |
 | eigene Seiten | 10 Komponenten, Seenliste und 404, neu: Lizenzen | 10 Komponenten, Start, Detail, KI-Berater, neu: Impressum, Datenschutz |
 | Doku | README Deployment, Sicherheit, Nutzungsrechte; App-Screenshots; Endredaktion | README Responsive und Barrierefreiheit, Performance, Lighthouse-Screenshots, `doc/accessibility-audit.md`; Gegenlesen |
-| gemeinsam | gegenseitiger Test, Rückblick, AI-Doku, Reviews | ← gleich |
+| gemeinsam | Rückblick, AI-Doku, Reviews | ← gleich |
 
 Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 
@@ -323,7 +323,6 @@ Den Zwischenstand prüfen wir mit `git shortlog -sn esa2-abgabe..main`.
 ### Gemeinsam
 
 - **Kick-off** (Abschnitt 7): Aufteilung und Breakpoints bestätigen.
-- **Gegenseitiger Test:** Jede Person testet die Seiten der **anderen** nur mit Tastatur und bei 320 px. Funde als Issue.
 - **Rückblick:** Jede Person schreibt ihren eigenen (max. 200 Wörter) und committet ihn selbst.
 - **AI-Doku:** Jede Person ergänzt ihre Zeilen in „Einsatz von AI-Tools“ wie in ESA 2 (Tool mit Zeitraum, wofür, Ergebnis und eigene Prüfung). Dazu kommen konkrete Fälle von übernommenem, verworfenem oder angepasstem KI-Output. Am einfachsten notiert man sie gleich während der Arbeit.
 
@@ -474,7 +473,7 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 | Woche 5–6 (07.–20.12.) | Lizenzbericht, Seite `/lizenzen`, SBOM und Prüfungen in der CI, Links in der Fußzeile, eigene Seiten responsive | Seiten Impressum und Datenschutz, Performance-Optimierung, axe/WAVE-Audit, eigene Seiten responsive, zweiter Lighthouse-Lauf |
 | 21.12.–06.01. (Feiertage) | Puffer | Puffer |
 | **Feature-Grenze Do 07.01.** | ab hier nur noch Korrekturen | |
-| 07.–13.01. | gegenseitiger Test, App-Screenshots, README Deployment, Sicherheit und Nutzungsrechte, Rückblick | gegenseitiger Test, finaler Lighthouse-Lauf, Lighthouse-Screenshots, README Barrierefreiheit und Performance, Rückblick |
+| 07.–13.01. | App-Screenshots, README Deployment, Sicherheit und Nutzungsrechte, Rückblick | finaler Lighthouse-Lauf, Lighthouse-Screenshots, README Barrierefreiheit und Performance, Rückblick |
 | Do 14.01. | README-Endredaktion, Checkliste | Checkliste gegenlesen |
 | **Fr 15.01.** | **Abgabe** (ein Tag Puffer vor dem 16.01.) | Abgabe kontrollieren |
 
@@ -493,6 +492,8 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 
 ## 9. Checkliste vor Abgabe
 
+**Prüfstand 09.12.2026:** Die Abschlussprüfungen beziehen sich auf den veröffentlichten Stand `8980fb0` nach PR #15. Alle 24 Lighthouse-Läufe erfüllen die Punktvorgaben. Der axe-Audit umfasst 108 Zustände ohne bestätigte Verstöße, ergänzt um Tastatur-, Reflow- und API-Prüfungen. Nachweise stehen in [lighthouse.md](lighthouse.md) und [accessibility-audit.md](accessibility-audit.md). Die privaten Vercel-Prüfungen sowie die ausdrücklich für den Abgabetag vorgesehenen Kontrollen bleiben offen. Die ursprünglichen Anforderungs- und Ausgangsstandtabellen weiter oben dokumentieren die Planung.
+
 - [ ] Alle Punkte der Checkliste aus ESA 2 weiterhin erfüllt
 - [ ] Live-URL erreichbar. **Am Abgabetag im Inkognito-Fenster** prüfen, auch Unterseiten direkt aufrufen und neu laden.
 - [ ] API-Key nur in den Vercel-Umgebungsvariablen, nicht im Repository (`git log --all -- .env` ist leer)
@@ -501,29 +502,29 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 - [ ] Node-Version: `engines`, CI und Vercel einheitlich auf einer LTS-Version, Entscheidung in der README begründet (M01 1.2)
 - [ ] `.env.example` enthält alle Variablen; `.env` steht in `.gitignore`
 - [ ] In Vercel für Production **und** Preview gesetzt: `GEMINI_API_KEY`, `KI_ZUGANGSCODE_SHA512`, optional `KI_TAGESLIMIT`; Redis-Zugangsdaten über die Upstash-Integration
-- [ ] Mind. zwei Seiten per `React.lazy()`; eigener Chunk je Seite im Build
-- [ ] Custom Hook in mehr als einer Komponente (`useSeitentitel`, in der README genannt)
-- [ ] Formular mit Validierung und Feedback (KI-Berater, Freischalt-Formular)
+- [x] Mind. zwei Seiten per `React.lazy()`; eigener Chunk je Seite im Build
+- [x] Custom Hook in mehr als einer Komponente (`useSeitentitel`, in der README genannt)
+- [x] Formular mit Validierung und Feedback (KI-Berater, Freischalt-Formular)
 - [ ] KI-Kontingent auf der Live-URL getestet:
   - [ ] nach 10 Anfragen erscheint das Freischalt-Formular
   - [ ] der Code aus dem Abgabetext funktioniert
   - [ ] ein falscher Code wird abgelehnt
   - [ ] Redis-Ausfall auf einer Preview geprobt (A, eingeloggt; z. B. falsche Redis-URL): ohne Code gesperrt, mit Code nutzbar
 - [ ] Im Repository und in Vercel steht nur der SHA-512-Hash, nicht der Zugangscode
-- [ ] CI: Lizenzprüfung und `npm audit` grün, SBOM als Artefakt vorhanden
+- [x] CI: Lizenzprüfung und `npm audit` grün, SBOM als Artefakt vorhanden
 - [ ] Seite `/lizenzen` vollständig: Drittsoftware, Datenlizenzen mit Namensnennung, KI-Anbieter, Nutzungsrechte
 - [ ] Keine LICENSE-Datei; „Alle Rechte vorbehalten“ in README und auf `/lizenzen`
 - [ ] `/impressum` mit Name und Wohnort beider Personen, FernFH-Hinweis und Kontaktweg; `/datenschutz` vollständig; beide in der Fußzeile jeder Seite verlinkt
-- [ ] Mobil ab 320 px und Desktop ohne horizontale Scrollbalken
-- [ ] Lighthouse Accessibility ≥ 70 und Performance ≥ 70 auf der Live-URL, Screenshots im Repository
-- [ ] Tastaturbedienung, sichtbarer Fokus, Skip-Link auf allen Seiten
+- [x] Mobil ab 320 px und Desktop ohne horizontale Scrollbalken
+- [x] Lighthouse Accessibility ≥ 70 und Performance ≥ 70 auf der Live-URL, Screenshots im Repository
+- [x] Tastaturbedienung, sichtbarer Fokus, Skip-Link auf allen Seiten
 - [ ] README:
-  - [ ] Titel + 1–3 Sätze
-  - [ ] Live-URL klickbar
-  - [ ] Screenshots Desktop/Mobil
-  - [ ] Lighthouse-Screenshots
+  - [x] Titel + 1–3 Sätze
+  - [x] Live-URL klickbar
+  - [x] Screenshots Desktop/Mobil
+  - [x] Lighthouse-Screenshots
   - [ ] alle ESA-2-Abschnitte
-  - [ ] Aufgabenverteilung ESA 3
+  - [x] Aufgabenverteilung ESA 3
   - [ ] AI-Einsatz ESA 3 (Tool, Zeitraum, wofür, übernommen/verworfen/angepasst)
   - [ ] Technologien, APIs und Installation aktualisiert (Vercel, Upstash, neue Umgebungsvariablen)
   - [ ] alle Bilder mit Alt-Text
