@@ -82,7 +82,7 @@ test('leseEreignis erkennt blockierte Anfragen und abgebrochene Antworten', () =
   assert.equal(blockiert({ candidates: [{ finishReason: 'MAX_TOKENS' }] }), false);
 });
 
-test('fehlerVonGemini gibt nie rohe API-Texte weiter', () => {
+test('fehlerVonGemini: eigener Status und verständliche Meldung je Gemini-Status (429 → 429, 403 → 503, 500 → 502)', () => {
   assert.equal(fehlerVonGemini(429).status, 429);
   assert.equal(fehlerVonGemini(403).status, 503);
   assert.equal(fehlerVonGemini(500).status, 502);

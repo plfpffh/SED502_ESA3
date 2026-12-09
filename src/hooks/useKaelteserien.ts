@@ -1,5 +1,5 @@
 /**
- * useKaelteserien.ts – aktuelle Kälteserie bis gestern für alle Seen (Eissport-Modus der Seenliste)
+ * useKaelteserien.ts – aktuelle Kälteserie bis gestern für alle Seen (Eissport-Modus der Seenliste und des KI-Beraters)
  *
  * Für die Frage „Kann ich jetzt eislaufen?“ zählt, wie viele Tage am Stück bis gestern das Tagesmittel unter 0 °C
  * lag (früher: längste Serie des letzten Winters). Laufende Abrufe werden bei neuer Seenliste, neuLaden oder beim

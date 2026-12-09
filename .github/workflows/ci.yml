@@ -20,10 +20,10 @@ jobs:
 
     steps:
       - name: Code auschecken
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Node.js einrichten
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '26'
           cache: 'npm'
@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       # Lizenzen der Laufzeit-Abhängigkeiten nur aus der Positivliste, src/daten/lizenzen.json passt zum Lockfile
-      # (Planung: Konzept Lizenzen und Nutzungsrechte; scripts/lizenzen.ts)
+      # (README: Nutzungsrechte; scripts/lizenzen.ts)
       - name: Lizenzen prüfen
         run: npm run lizenzen:pruefen
 

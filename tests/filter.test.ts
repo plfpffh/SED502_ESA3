@@ -4,6 +4,8 @@ import { STANDARD_FILTER, wechsleAktivitaet } from '../src/utils/filter.ts';
 
 test('Standard: Baden, alle Seen, sortiert nach Temperatur', () => {
   assert.equal(STANDARD_FILTER.aktivitaet, 'baden');
+  assert.equal(STANDARD_FILTER.bundesland, 'alle');
+  assert.equal(STANDARD_FILTER.tiefe, 'alle');
   assert.equal(STANDARD_FILTER.sortierung, 'temperatur');
   assert.equal(STANDARD_FILTER.mindestTemperatur, null);
   assert.equal(STANDARD_FILTER.mindestKaeltetage, null);

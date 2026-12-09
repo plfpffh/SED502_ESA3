@@ -93,8 +93,8 @@ export function baueBeraterAnfrage(
         einordnung: see.badeEinschaetzung,
         messstellen: see.messstellen.map((messstelle) => ({
           name: messstelle.name, quelle: messstelle.quelle,
-          // wie auf der Seite in Wiener Zeit, damit die KI keinen UTC-Zeitstempel wiedergibt
           temperatur: messstelle.temperatur,
+          // wie auf der Seite in Wiener Zeit, damit die KI keinen UTC-Zeitstempel wiedergibt
           messzeitpunkt: messstelle.zeitpunkt ? `${formatiereZeitpunkt(messstelle.zeitpunkt)} (Wiener Zeit)` : null,
         })),
       },

@@ -2,7 +2,7 @@
  * _kontingent.ts – schützt das Gemini-Kontingent der öffentlichen App: Tageszähler und Zugangscode
  *
  * Der Unterstrich am Anfang sorgt dafür, dass Vercel aus dieser Datei keinen eigenen Endpunkt macht. Sie wird nur
- * von api/ki.ts verwendet (Konzept „KI-Kontingent und Zugangscode“ in doc/ESA3-Planung.md).
+ * von api/ki.ts verwendet (Bedrohungsanalyse in der README, Abschnitt Sicherheit).
  *
  * Regeln:
  *  - ohne Code: höchstens KI_TAGESLIMIT Anfragen pro Kalendertag (Wien), danach 429 KONTINGENT_AUFGEBRAUCHT
@@ -67,18 +67,21 @@ const ABGELEHNT = {
 
 const ERLAUBT: Entscheidung = { erlaubt: true };
 
-/** true, wenn der Hash wie erwartet aussieht: SHA-512 als Hex, also genau 128 Zeichen 0-9 und a-f. */
+/**
+ * true, wenn der Hash wie erwartet aussieht: SHA-512 als Hex, also genau 128 Zeichen 0-9 und a-f.
+ * Leerzeichen und Zeilenumbrüche am Rand zählen nicht mit, sie entstehen leicht beim Einfügen in Vercel.
+ */
 export function istHashGueltig(hash: string | undefined): hash is string {
-  return hash !== undefined && /^[0-9a-f]{128}$/i.test(hash);
+  return hash !== undefined && /^[0-9a-f]{128}$/i.test(hash.trim());
 }
 
 /**
  * Vergleicht SHA-512 des Codes mit dem hinterlegten Hash in konstanter Zeit (timingSafeEqual).
- * Ein schneller Hash ohne Salt reicht, weil der Code 256 Bit Zufall enthält (Planung: Warum SHA-512 hier reicht).
+ * Ein schneller Hash ohne Salt reicht, weil der Code 256 Bit Zufall enthält (README: Warum SHA-512 ohne Salt hier reicht).
  */
 export function pruefeZugangscode(code: string, hash: string | undefined): boolean {
   if (!istHashGueltig(hash)) return false;
-  const erwartet = Buffer.from(hash, 'hex');
+  const erwartet = Buffer.from(hash.trim(), 'hex');
   const berechnet = createHash('sha512').update(code, 'utf8').digest();
   return timingSafeEqual(berechnet, erwartet);
 }

@@ -27,22 +27,22 @@ interface KlimatrendProps {
 export default function Klimatrend({ seeName, frosttage, isLaden, fehler, onNeuLaden }: KlimatrendProps): React.JSX.Element {
   const id = useId();
   const grafikRef = useRef<HTMLDivElement>(null);
-  const [istSichtbar, setIstSichtbar] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [isSichtbar, setIsSichtbar] = useState(() => typeof IntersectionObserver === 'undefined');
   const daten = frosttage.length > 0 ? frosttageVerlauf(frosttage, 1950, letzterAbgeschlossenerWinter()) : [];
 
   useEffect(() => {
     const grafik = grafikRef.current;
-    if (istSichtbar || !grafik) return;
+    if (isSichtbar || !grafik) return;
 
     const observer = new IntersectionObserver((eintraege) => {
       if (eintraege.some((eintrag) => eintrag.isIntersecting)) {
-        setIstSichtbar(true);
+        setIsSichtbar(true);
         observer.disconnect();
       }
     });
     observer.observe(grafik);
     return () => observer.disconnect();
-  }, [istSichtbar]);
+  }, [isSichtbar]);
 
   return (
     <section aria-labelledby="klimatrend-titel">
@@ -58,7 +58,7 @@ export default function Klimatrend({ seeName, frosttage, isLaden, fehler, onNeuL
         <div ref={grafikRef} className="klimadiagramm__grafik">
           {isLaden && <Ladeanimation text="Klimatrend wird geladen …" />}
           {!isLaden && frosttage.length === 0 && <p>Für diesen See sind keine Klimadaten verfügbar.</p>}
-          {!isLaden && frosttage.length > 0 && istSichtbar && (
+          {!isLaden && frosttage.length > 0 && isSichtbar && (
             <Suspense fallback={<Ladeanimation text="Diagramm wird geladen …" />}>
               <KlimaDiagramm seeName={seeName} frosttage={frosttage} />
             </Suspense>

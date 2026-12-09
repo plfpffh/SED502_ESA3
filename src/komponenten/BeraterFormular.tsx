@@ -2,14 +2,18 @@
  * BeraterFormular.tsx – kontrolliertes Formular des KI-Beraters (Kompendium Modul 04, Abschnitt 6)
  *
  * Der Wunsch liegt als State in der Seite, das Formular zeigt ihn an und meldet Änderungen über onAendern.
+ * Wann ein Fehler sichtbar wird, regelt useFeldPruefung. Die Felder selbst sind
+ * BeraterTagAuswahl (Ausflugstag) und BeraterTextfeld (Wohnort, Zusatzangaben).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Christoph Hauser
  */
 
-import { useState, type FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { formatierePrognosetag } from '../utils/format';
+import BeraterTagAuswahl from './BeraterTagAuswahl';
+import BeraterTextfeld from './BeraterTextfeld';
+import { useFeldPruefung } from '../hooks/useFeldPruefung';
 import { BERATER_EINGABEFELDER, pruefeBeraterEingaben, type BeraterEingabefeld, type BeraterWunsch } from '../utils/kiBerater';
 import { prognoseTage } from '../utils/prognose';
 
@@ -26,16 +30,12 @@ interface BeraterFormularProps {
 export default function BeraterFormular({
   wunsch, isGesperrt, kannAbsenden, hinweise, fehler, onAendern, onAbsenden,
 }: BeraterFormularProps): React.JSX.Element {
-  const [geprueft, setGeprueft] = useState<Partial<Record<BeraterEingabefeld, boolean>>>({});
+  const { geprueft, feldVerlassen, alleMarkieren } = useFeldPruefung<BeraterEingabefeld>();
   const tage = prognoseTage();
   const eingabefehler = pruefeBeraterEingaben(wunsch, tage);
   const datumFehler = geprueft.datum ? eingabefehler.datum : undefined;
   const wohnortFehler = geprueft.wohnort ? eingabefehler.wohnort : undefined;
   const zusatzFehler = geprueft.zusaetzlicheAngaben ? eingabefehler.zusaetzlicheAngaben : undefined;
-
-  const feldVerlassen = (feld: BeraterEingabefeld): void => {
-    setGeprueft((bisher) => ({ ...bisher, [feld]: true }));
-  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -45,7 +45,7 @@ export default function BeraterFormular({
       const feld = event.currentTarget.elements.namedItem(erstesFeld);
       // Erst fokussieren, wenn der Fehler am Feld angezeigt und für Screenreader verknüpft ist.
       flushSync(() => {
-        setGeprueft({ datum: true, wohnort: true, zusaetzlicheAngaben: true });
+        alleMarkieren(BERATER_EINGABEFELDER);
       });
       if (feld instanceof HTMLElement) feld.focus();
       return;
@@ -63,26 +63,10 @@ export default function BeraterFormular({
           <label><input type="radio" name="aktivitaet" checked={wunsch.aktivitaet === 'eissport'} onChange={() => onAendern({ ...wunsch, aktivitaet: 'eissport' })} /> Eissport</label>
         </fieldset>
         <div className="berater-form__raster">
-          <div>
-            <label htmlFor="berater-tag">
-              <span>Ausflugstag <span aria-hidden="true">*</span><span className="unsichtbar"> (Pflichtfeld)</span></span>
-              <select
-                id="berater-tag"
-                name="datum"
-                value={tage.includes(wunsch.datum) ? wunsch.datum : ''}
-                required
-                aria-required="true"
-                aria-invalid={Boolean(datumFehler)}
-                aria-describedby={datumFehler ? 'berater-tag-fehler' : undefined}
-                onChange={(event) => onAendern({ ...wunsch, datum: event.target.value })}
-                onBlur={() => feldVerlassen('datum')}
-              >
-                <option value="" disabled>Bitte auswählen</option>
-                {tage.map((tag) => <option key={tag} value={tag}>{formatierePrognosetag(tag)}</option>)}
-              </select>
-            </label>
-            <p id="berater-tag-fehler" className="berater__feldfehler" aria-live="polite">{datumFehler}</p>
-          </div>
+          <BeraterTagAuswahl
+            tage={tage} wert={wunsch.datum} fehler={datumFehler}
+            onAendern={(datum) => onAendern({ ...wunsch, datum })} onVerlassen={() => feldVerlassen('datum')}
+          />
           <label htmlFor="berater-region">Region
             <select id="berater-region" value={wunsch.bundesland} onChange={(event) => onAendern({ ...wunsch, bundesland: event.target.value as BeraterWunsch['bundesland'] })}>
               <option value="alle">Salzburg und Oberösterreich</option>
@@ -91,39 +75,19 @@ export default function BeraterFormular({
             </select>
           </label>
         </div>
-        <div>
-          <label htmlFor="berater-wohnort">Wohnort (optional, nur Ortsname)
-            <input
-              id="berater-wohnort"
-              name="wohnort"
-              type="text"
-              autoComplete="off"
-              value={wunsch.wohnort}
-              aria-invalid={Boolean(wohnortFehler)}
-              aria-describedby={wohnortFehler ? 'wohnort-hinweis wohnort-fehler' : 'wohnort-hinweis'}
-              onChange={(event) => onAendern({ ...wunsch, wohnort: event.target.value })}
-              onBlur={() => feldVerlassen('wohnort')}
-            />
-          </label>
-          <p id="wohnort-hinweis" className="berater__hinweis">Der Wohnort dient nur als Kontext. Es werden keine Entfernungen und Fahrzeiten ermittelt.</p>
-          <p id="wohnort-fehler" className="berater__feldfehler" aria-live="polite">{wohnortFehler}</p>
-        </div>
-        <div>
-          <label htmlFor="berater-zusatz">Zusätzliche Angaben:
-            <textarea
-              id="berater-zusatz"
-              name="zusaetzlicheAngaben"
-              rows={3}
-              value={wunsch.zusaetzlicheAngaben}
-              aria-invalid={Boolean(zusatzFehler)}
-              aria-describedby={zusatzFehler ? 'zusatz-hinweis zusatz-fehler' : 'zusatz-hinweis'}
-              onChange={(event) => onAendern({ ...wunsch, zusaetzlicheAngaben: event.target.value })}
-              onBlur={() => feldVerlassen('zusaetzlicheAngaben')}
-            />
-          </label>
-          <p id="zusatz-hinweis" className="berater__hinweis">Optional (max. 500 Zeichen)</p>
-          <p id="zusatz-fehler" className="berater__feldfehler" aria-live="polite">{zusatzFehler}</p>
-        </div>
+        <BeraterTextfeld
+          id="berater-wohnort" name="wohnort" label="Wohnort (optional, nur Ortsname)"
+          hinweis="Der Wohnort dient nur als Kontext. Es werden keine Entfernungen und Fahrzeiten ermittelt."
+          hinweisId="wohnort-hinweis" fehlerId="wohnort-fehler" fehler={wohnortFehler} wert={wunsch.wohnort}
+          onAendern={(wohnort) => onAendern({ ...wunsch, wohnort })} onVerlassen={() => feldVerlassen('wohnort')}
+        />
+        <BeraterTextfeld
+          id="berater-zusatz" name="zusaetzlicheAngaben" label="Zusätzliche Angaben:" mehrzeilig
+          hinweis="Optional (max. 500 Zeichen)"
+          hinweisId="zusatz-hinweis" fehlerId="zusatz-fehler" fehler={zusatzFehler} wert={wunsch.zusaetzlicheAngaben}
+          onAendern={(zusaetzlicheAngaben) => onAendern({ ...wunsch, zusaetzlicheAngaben })}
+          onVerlassen={() => feldVerlassen('zusaetzlicheAngaben')}
+        />
         <p className="berater__hinweis">Bitte keine persönlichen Daten eingeben.</p>
         {fehler && <p role="alert">{fehler}</p>}
         {hinweise.map((hinweis) => <p key={hinweis}>{hinweis}</p>)}

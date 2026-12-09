@@ -5,7 +5,7 @@
  * Der Skip-Link ganz oben führt Tastaturnutzer*innen an der Navigation vorbei direkt zum Inhalt (Kompendium M06 5.3).
  * tabIndex={-1} macht main per Link fokussierbar, ohne es in die Tab-Reihenfolge aufzunehmen.
  * Suspense zeigt die Ladeanzeige, solange eine per React.lazy geladene Seite nachgeladen wird (siehe App.tsx).
- * Die Fußzeile verlinkt Impressum und Datenschutz auf jeder Seite (Planung: Rechtliches). Als zweite Navigation
+ * Die Fußzeile verlinkt Impressum, Datenschutz sowie Lizenzen und Datenquellen auf jeder Seite. Als zweite Navigation
  * hat sie einen eigenen aria-label, damit Screenreader sie von der Hauptnavigation unterscheiden (M01 2.2).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel

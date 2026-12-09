@@ -69,7 +69,7 @@ Die Screenshots zeigen die originalen Lighthouse-Berichte der Attersee-Seite, je
 
 ![Lighthouse Attersee Desktop am 09.12.2026, Lauf 2 mit Performance 100 und Accessibility 100](screenshots/lighthouse-attersee-desktop-2026-12-09.png)
 
-### Aktueller Produktions-Build
+### Produktions-Build zur Abschlussmessung
 
 `npm run build` und `npm run lint` laufen ohne Fehler oder Warnungen. Alle **202 Tests** bestehen. Die Lizenzprüfung ist erfolgreich. Haupt-JavaScript: 271,30 kB, gzip 86,31 kB. Diagrammgrafik: 352,03 kB, gzip 102,29 kB. Detailseite: 10,97 kB, gzip 4,01 kB. Stylesheet: 9,30 kB, gzip 2,62 kB.
 
@@ -82,7 +82,7 @@ Die folgenden Abschnitte halten die Ausgangsmessung und die während der Entwick
 - Datum **28.11.2026**, Beginn der Läufe von **10:24 bis 10:30 JST** (01:24 bis 01:30 UTC).
 - Produktion unter <https://sed-502-esa-3-kohl.vercel.app/>. Lokaler Ausgangsstand `a4f452a`, Merge von PR #6. Die Namen und unkomprimierten Größen der geprüften Haupt-JS-, CSS- und Diagrammdateien stimmen mit dem lokalen Build überein.
 - **Lighthouse 13.6.0**, **Chrome 158.0.0.0**, **Node 26.13.1**, macOS. Die installierten Werkzeuge liegen außerhalb des Repositorys.
-- Navigation über die Lighthouse-CLI mit Headless Chrome im Inkognito-Modus. Jeder Lauf startet mit einem frischen Browserprofil und zurückgesetztem Browser-Speicher. Dies automatisiert die Messreihe aus Abschnitt 6 der Planung. Das CDN und die Datenanbieter können zwischen Läufen weiterhin serverseitig zwischenspeichern.
+- Navigation über die Lighthouse-CLI mit Headless Chrome im Inkognito-Modus. Jeder Lauf startet mit einem frischen Browserprofil und zurückgesetztem Browser-Speicher. Das CDN und die Datenanbieter können zwischen Läufen weiterhin serverseitig zwischenspeichern.
 - Mobil mit **412 × 823 CSS-Pixeln**, simuliertem Netzwerk mit 150 ms RTT und 1.638,4 kbit/s sowie vierfacher CPU-Verlangsamung. Desktop mit **1.350 × 940 CSS-Pixeln**, 40 ms RTT und 10.240 kbit/s ohne CPU-Verlangsamung. Dies sind die Standardprofile dieser Lighthouse-Version.
 - Je Seite und Gerät **drei Läufe nacheinander**, insgesamt 24. Gemessen wurden Performance und Accessibility. Für jede Tabellenspalte wird der Median ihrer drei Werte separat berechnet.
 - Echte Mess-, Wetter- und Klimadaten. In den aufgezeichneten Netzwerkanfragen traten keine HTTP-Fehler auf. Auf der Detailseite wurden in allen sechs Läufen die historischen Daten und der Diagrammchunk geladen. Die KI wurde nicht angefordert.
@@ -101,7 +101,7 @@ Die folgenden Abschnitte halten die Ausgangsmessung und die während der Entwick
 | KI-Berater | Mobil | 99 | 100 | 1,38 | 0 | 0,070 |
 | KI-Berater | Desktop | 100 | 100 | 0,34 | 0 | 0,005 |
 
-Alle acht Kombinationen erreichen beim Median die ESA-3-Vorgabe von mindestens 70 Punkten für Performance und Accessibility. Zum Zeitpunkt der Ausgangsmessung standen der gesonderte Accessibility-Audit und die abschließende Tastaturprüfung noch aus. Der aktuelle Stand ist im Accessibility-Audit dokumentiert.
+Alle acht Kombinationen erreichen beim Median die ESA-3-Vorgabe von mindestens 70 Punkten für Performance und Accessibility. Der gesonderte Accessibility-Audit und die Tastaturprüfung stehen im [Accessibility-Audit](accessibility-audit.md).
 
 ### Einzelmessungen
 
@@ -144,15 +144,13 @@ Alle acht Kombinationen erreichen beim Median die ESA-3-Vorgabe von mindestens 7
 | `KlimaDiagramm-RM8FW0dY.js` | 353,62 | 102,88 |
 | `index-DAtvLo-w.css` | 8,03 | 2,37 |
 
-Die Diagrammdatei wird auf der Detailseite bereits separat geladen, sobald die Klimadaten vorliegen. Eine Prüfung, ob das Diagramm sichtbar ist, fehlt noch.
+Die Diagrammdatei wird auf der Detailseite bereits separat geladen, sobald die Klimadaten vorliegen. Das Laden war zu diesem Zeitpunkt nicht an die Sichtbarkeit des Diagramms gebunden.
 
-#### Befunde für den nächsten Optimierungsschritt
+#### Befunde der Ausgangsmessung
 
 1. **Später Inhalt auf der Desktop-Detailseite.** Die drei Performance-Scores lauten 75, 75 und 100. Der Median des LCP beträgt 8,06 Sekunden. In den beiden langsameren Läufen nennt Lighthouse den erst nach den Klimadaten eingeblendeten Erklärungstext unter dem Diagramm als LCP-Element. Die starke Schwankung bleibt in den Einzelwerten sichtbar.
-2. **Layoutsprünge beim Nachladen.** Auf Startseite und Seenliste liegen die mobilen CLS-Mediane bei 0,131 und 0,139. Lighthouse zeigt dabei die verschobene Fußzeile als betroffenes Element. Auf der Desktop-Detailseite verschiebt sich beim Einblenden des Diagramms außerdem die KI-Sektion. Im nächsten Schritt sind die Platzhalter für Seiteninhalt und Diagramm auf ausreichende Höhe zu prüfen.
-3. **Diagramm und JavaScript.** Der Diagrammchunk wird auch mobil ohne Benutzerinteraktion angefordert. Wie geplant soll er erst bei Sichtbarkeit geladen werden. Lighthouse schätzt im Desktop-Detailbericht von Lauf 2 rund 82 kB an während der Messung ungenutztem JavaScript. Die Schätzung ist vor einer Änderung gegen die benötigten Funktionen zu prüfen.
-
-Die Ausgangsmessung hält diese Befunde fest. Die nächste Messreihe ergänzt die tatsächlich umgesetzten Maßnahmen und die Größen nach der Optimierung.
+2. **Layoutsprünge beim Nachladen.** Auf Startseite und Seenliste liegen die mobilen CLS-Mediane bei 0,131 und 0,139. Lighthouse zeigt dabei die verschobene Fußzeile als betroffenes Element. Auf der Desktop-Detailseite verschiebt sich beim Einblenden des Diagramms außerdem die KI-Sektion. Daraus folgten die Platzhalter mit fester Höhe (siehe unten).
+3. **Diagramm und JavaScript.** Der Diagrammchunk wird auch mobil ohne Benutzerinteraktion angefordert. Das Laden erst bei Sichtbarkeit setzt die Optimierung unten um. Lighthouse schätzt im Desktop-Detailbericht von Lauf 2 rund 82 kB an während der Messung ungenutztem JavaScript.
 
 #### Umgesetzte Optimierungen am 28.11.2026
 
@@ -173,9 +171,9 @@ Die größere Detailseite enthält nun den Rahmen und die Tabelle. Bei einem zun
 
 **Lokale Prüfung mit dem Produktions-Build und nachgebildeten API-Antworten.** Bei 320 px wurde vor dem Scrollen kein Grafikchunk angefordert. Nach dem Scrollen wurde die Grafik geladen. Bei 320 px und 1280 px blieb die Position der nachfolgenden KI-Sektion beim Eintreffen der Klimadaten stabil. Die Grafik war mit Pfeiltasten bedienbar und die Tabelle ließ sich per Enter öffnen und per Tab fokussieren. Ohne `IntersectionObserver` sowie nach einem fehlgeschlagenen Abruf mit anschließendem Wiederholen wurde die Grafik ebenfalls angezeigt. Es gab keine horizontalen Scrollbalken oder JavaScript-Fehler.
 
-`npm run build`, `npm run lint` und alle 196 vorhandenen Tests sind erfolgreich. Die oben dokumentierten Lighthouse-Scores gehören weiterhin zur Ausgangsmessung auf Produktion. Eine erneute Live-Messung folgt nach dem Deployment dieser Änderungen.
+Zu diesem Stand waren `npm run build`, `npm run lint` und alle 196 Tests erfolgreich. Die Live-Messung nach dem Deployment dieser Änderungen steht in der Abschlussmessung vom 09.12.2026 oben.
 
-#### Nachbesserung nach der lokalen Vorabmessung am 08.12.2026
+#### Optimierung nach einer lokalen Vorabmessung am 08.12.2026
 
 Auf der mobilen Attersee-Seite ergab die temporäre Vorabmessung CLS 0,211. Der kurze Ladehinweis für die Wassertemperaturen wurde durch die Messstellenkarten ersetzt und verschob dabei den Klimatrend nach unten.
 
@@ -183,7 +181,7 @@ Die Messstellenkarten werden jetzt bereits während des Ladens angezeigt. Unsich
 
 Bei den wiederholten Desktop-Vorabmessungen antwortete Open-Meteo mit HTTP 429. Die Kontrollmessungen verwenden deshalb mindestens 65 Sekunden Abstand zwischen den Starts der Detailseiten-Läufe. Der vorhandene historische Browsercache wird bei einem regulären Wiederbesuch genutzt. Frische Lighthouse-Profile fragen die Daten erneut ab. Open-Meteo zählt lange Abfragezeiträume als mehrere API-Aufrufe und begrenzt das kostenlose Kontingent. Der Testabstand berücksichtigt diese Belastung. [Open-Meteo-Abrechnung und Limits](https://open-meteo.com/en/pricing)
 
-Die lokalen Kontrollberichte liegen temporär außerhalb des Repositorys. Die Scores der ursprünglichen Produktionsmessung bleiben in diesem Dokument als Ausgangswerte erhalten. Die Abschlussmessung erfolgt nach dem Deployment.
+Die Berichte der lokalen Vorabmessung sind nicht im Repository abgelegt. Die Scores der ursprünglichen Produktionsmessung bleiben in diesem Dokument als Ausgangswerte erhalten. Die Abschlussmessung vom 09.12.2026 nach dem Deployment steht oben.
 
 ### Screenshots
 

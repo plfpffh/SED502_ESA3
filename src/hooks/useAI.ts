@@ -5,7 +5,7 @@
  *  - abbrechen() beendet eine laufende Antwort (AbortController), der bisher empfangene Text bleibt stehen
  *  - jede Nachricht hat eine stabile id als React-Listenkey
  *  - Fehler werden mit beschreibeKiFehler() in verständliche Meldungen übersetzt
- * Verwendet in SeeDetail und in useBeraterAnfrage (KI-Berater), beides von Christoph Hauser (Person B).
+ * Verwendet in SeeDetail und in useBeraterAnfrage (KI-Berater).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann

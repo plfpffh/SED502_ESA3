@@ -48,6 +48,12 @@ test('Zugangscode: richtiger Code passt, falscher und leerer nicht', () => {
   assert.equal(pruefeZugangscode('', HASH), false);
 });
 
+test('Zugangscode: Leerzeichen und Zeilenumbruch am Rand des hinterlegten Hashs stören nicht', () => {
+  assert.equal(pruefeZugangscode(CODE, `${HASH}\n`), true);
+  assert.equal(pruefeZugangscode(CODE, `  ${HASH} `), true);
+  assert.equal(pruefeZugangscode(`${CODE}x`, `${HASH}\n`), false);
+});
+
 test('Zugangscode: ohne oder mit falsch eingetragenem Hash passt kein Code', () => {
   assert.equal(pruefeZugangscode(CODE, undefined), false);
   assert.equal(pruefeZugangscode(CODE, HASH.slice(1)), false); // ein Zeichen zu kurz
