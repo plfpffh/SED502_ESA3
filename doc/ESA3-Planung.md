@@ -493,6 +493,8 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 
 ## 9. Checkliste vor Abgabe
 
+**Prüfstand 09.12.2026:** Die Abschlussprüfungen beziehen sich auf den veröffentlichten Stand `8980fb0` nach PR #15. Alle 24 Lighthouse-Läufe erfüllen die Punktvorgaben. Der axe-Audit umfasst 108 Zustände ohne bestätigte Verstöße, ergänzt um Tastatur-, Reflow- und API-Prüfungen. Nachweise stehen in [lighthouse.md](lighthouse.md) und [accessibility-audit.md](accessibility-audit.md). Die privaten Vercel-Prüfungen, persönliche Screenreader- und gegenseitige Tests sowie die ausdrücklich für den Abgabetag vorgesehenen Kontrollen bleiben offen. Die ursprünglichen Anforderungs- und Ausgangsstandtabellen weiter oben dokumentieren die Planung.
+
 - [ ] Alle Punkte der Checkliste aus ESA 2 weiterhin erfüllt
 - [ ] Live-URL erreichbar. **Am Abgabetag im Inkognito-Fenster** prüfen, auch Unterseiten direkt aufrufen und neu laden.
 - [ ] API-Key nur in den Vercel-Umgebungsvariablen, nicht im Repository (`git log --all -- .env` ist leer)
@@ -501,29 +503,29 @@ Meilensteine laut Kompendium M08: Grundstruktur 19.12., Kern 02.01., Feinschliff
 - [ ] Node-Version: `engines`, CI und Vercel einheitlich auf einer LTS-Version, Entscheidung in der README begründet (M01 1.2)
 - [ ] `.env.example` enthält alle Variablen; `.env` steht in `.gitignore`
 - [ ] In Vercel für Production **und** Preview gesetzt: `GEMINI_API_KEY`, `KI_ZUGANGSCODE_SHA512`, optional `KI_TAGESLIMIT`; Redis-Zugangsdaten über die Upstash-Integration
-- [ ] Mind. zwei Seiten per `React.lazy()`; eigener Chunk je Seite im Build
-- [ ] Custom Hook in mehr als einer Komponente (`useSeitentitel`, in der README genannt)
-- [ ] Formular mit Validierung und Feedback (KI-Berater, Freischalt-Formular)
+- [x] Mind. zwei Seiten per `React.lazy()`; eigener Chunk je Seite im Build
+- [x] Custom Hook in mehr als einer Komponente (`useSeitentitel`, in der README genannt)
+- [x] Formular mit Validierung und Feedback (KI-Berater, Freischalt-Formular)
 - [ ] KI-Kontingent auf der Live-URL getestet:
   - [ ] nach 10 Anfragen erscheint das Freischalt-Formular
   - [ ] der Code aus dem Abgabetext funktioniert
   - [ ] ein falscher Code wird abgelehnt
   - [ ] Redis-Ausfall auf einer Preview geprobt (A, eingeloggt; z. B. falsche Redis-URL): ohne Code gesperrt, mit Code nutzbar
 - [ ] Im Repository und in Vercel steht nur der SHA-512-Hash, nicht der Zugangscode
-- [ ] CI: Lizenzprüfung und `npm audit` grün, SBOM als Artefakt vorhanden
+- [x] CI: Lizenzprüfung und `npm audit` grün, SBOM als Artefakt vorhanden
 - [ ] Seite `/lizenzen` vollständig: Drittsoftware, Datenlizenzen mit Namensnennung, KI-Anbieter, Nutzungsrechte
 - [ ] Keine LICENSE-Datei; „Alle Rechte vorbehalten“ in README und auf `/lizenzen`
 - [ ] `/impressum` mit Name und Wohnort beider Personen, FernFH-Hinweis und Kontaktweg; `/datenschutz` vollständig; beide in der Fußzeile jeder Seite verlinkt
-- [ ] Mobil ab 320 px und Desktop ohne horizontale Scrollbalken
-- [ ] Lighthouse Accessibility ≥ 70 und Performance ≥ 70 auf der Live-URL, Screenshots im Repository
-- [ ] Tastaturbedienung, sichtbarer Fokus, Skip-Link auf allen Seiten
+- [x] Mobil ab 320 px und Desktop ohne horizontale Scrollbalken
+- [x] Lighthouse Accessibility ≥ 70 und Performance ≥ 70 auf der Live-URL, Screenshots im Repository
+- [x] Tastaturbedienung, sichtbarer Fokus, Skip-Link auf allen Seiten
 - [ ] README:
-  - [ ] Titel + 1–3 Sätze
-  - [ ] Live-URL klickbar
-  - [ ] Screenshots Desktop/Mobil
-  - [ ] Lighthouse-Screenshots
+  - [x] Titel + 1–3 Sätze
+  - [x] Live-URL klickbar
+  - [x] Screenshots Desktop/Mobil
+  - [x] Lighthouse-Screenshots
   - [ ] alle ESA-2-Abschnitte
-  - [ ] Aufgabenverteilung ESA 3
+  - [x] Aufgabenverteilung ESA 3
   - [ ] AI-Einsatz ESA 3 (Tool, Zeitraum, wofür, übernommen/verworfen/angepasst)
   - [ ] Technologien, APIs und Installation aktualisiert (Vercel, Upstash, neue Umgebungsvariablen)
   - [ ] alle Bilder mit Alt-Text

@@ -1,0 +1,2426 @@
+{
+  "commit": "8980fb058847f207415d3c6be964b27abf1ae4c0",
+  "url": "https://sed-502-esa-3-kohl.vercel.app",
+  "type": "Abschlussmessung auf Produktion",
+  "date": "2026-12-08T17:12:16.276Z",
+  "node": "v26.13.1",
+  "assets": [
+    {
+      "name": "Datenschutz-sFN7rY0e.js",
+      "bytes": 5672,
+      "sha256": "61e196d9b92bcda5628728539e707a6f441873eb2857c178648364fe57f26682"
+    },
+    {
+      "name": "FehlerMeldung-zr8SThbW.js",
+      "bytes": 11347,
+      "sha256": "3397ab54871efee458cf9a75009817ca3c09d7bf594a61da3b71943bb7ceb4bd"
+    },
+    {
+      "name": "Impressum-2XCQsLe5.js",
+      "bytes": 1525,
+      "sha256": "a3838c5bf110d5b306879c80552bb99a6a78086c7b6a7963791fcc772573f52d"
+    },
+    {
+      "name": "KiAntwort-O-iisdFu.js",
+      "bytes": 5842,
+      "sha256": "1d1f6416d399aae9f9988610867ef4bae97d7ca3e99cc8a43368e42242d6fede"
+    },
+    {
+      "name": "KiBerater-BYCcmjnd.js",
+      "bytes": 13631,
+      "sha256": "676cac82bc7dee76a44fe7c6d7e2a6309a705d1a0c44aa62fe814b08a0f602f2"
+    },
+    {
+      "name": "KlimaDiagramm-C49dsuiI.js",
+      "bytes": 352039,
+      "sha256": "cb80409fe4bb3717a45fa0260be52228c2cc0410f4e2a5db4a61765084102f15"
+    },
+    {
+      "name": "Lizenzen-CtnJKKXB.js",
+      "bytes": 66233,
+      "sha256": "2e9cc4f77387a221b3f34200d117ead6d6edfc931a148105dac37917341d57df"
+    },
+    {
+      "name": "NichtGefunden-BsKf5nji.js",
+      "bytes": 479,
+      "sha256": "3db30b5a8a19dc03c1dc95be283c8dcc9e3610f0e699935621816a5f168f28fb"
+    },
+    {
+      "name": "SeeDetail-DqjWy6zS.js",
+      "bytes": 10976,
+      "sha256": "695bbf682a9a9528ca10524f6054c9f746acb6863a9492f57913b8401f011ed9"
+    },
+    {
+      "name": "Seenliste-DzEP-N1j.js",
+      "bytes": 8260,
+      "sha256": "84d0abff543b64f253f0262cba1f0d01fbb48b173bf7604a1b1a0f2464ac0f88"
+    },
+    {
+      "name": "Startseite-DB1_Cvj4.js",
+      "bytes": 2470,
+      "sha256": "3647623dda9544d94e7954c8a3b70825dc0747329cabec7e4ee41557dbda62ce"
+    },
+    {
+      "name": "index-BDQc6MYl.js",
+      "bytes": 271301,
+      "sha256": "b6e0915bdd18bf2bb26dfb260653331f483715deecb1b354204860629bf01a34"
+    },
+    {
+      "name": "index-D5GzhSss.css",
+      "bytes": 9302,
+      "sha256": "633e4f3e4599d552f4084c6f473bbf9def81eb9352aae18382bc2e41e686fd6d"
+    },
+    {
+      "name": "kiRegeln-CRwT4cv_.js",
+      "bytes": 1295,
+      "sha256": "16d19d51d4eb7765fbd612e126a24182bae2db7155a0f0fa9a3703ce18b10965"
+    },
+    {
+      "name": "useKaelteserien-DpCNupL4.js",
+      "bytes": 709,
+      "sha256": "db7fd8abffe50383b820de7d6bd2a9dd9960d8c280b72e280b40177ea71c4c7b"
+    },
+    {
+      "name": "useSeitentitel-CfGKR03-.js",
+      "bytes": 282,
+      "sha256": "f7f5ae3e9f5e68b1b4df9d8e5e8bd312014ca2f3a671349df31a4a050c3a06e2"
+    },
+    {
+      "name": "useStammdaten-BtQpfjmI.js",
+      "bytes": 138,
+      "sha256": "486b4b68c92e4a66fc98a8d42bfe13c534835ca6c75fff4dbdb80debcbabab9d"
+    }
+  ],
+  "results": [
+    {
+      "name": "start-mobil-1",
+      "seite": "start",
+      "route": "/",
+      "geraet": "mobil",
+      "lauf": 1,
+      "date": "2026-12-08T17:12:19.054Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1252.684,
+      "tbt": 10,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-mobil-1",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "mobil",
+      "lauf": 1,
+      "date": "2026-12-08T17:12:29.829Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1291.617,
+      "tbt": 39,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1919
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1925
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-mobil-1",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "mobil",
+      "lauf": 1,
+      "date": "2026-12-08T17:12:41.181Z",
+      "performance": 99,
+      "accessibility": 100,
+      "lcp": 1386.69,
+      "tbt": 138,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483386
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7731
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-mobil-1",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "mobil",
+      "lauf": 1,
+      "date": "2026-12-08T17:12:52.452Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1394.6875,
+      "tbt": 5,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1916
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "start-desktop-1",
+      "seite": "start",
+      "route": "/",
+      "geraet": "desktop",
+      "lauf": 1,
+      "date": "2026-12-08T17:13:03.183Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 339.605,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-desktop-1",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "desktop",
+      "lauf": 1,
+      "date": "2026-12-08T17:13:13.234Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 346.586,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-desktop-1",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "desktop",
+      "lauf": 1,
+      "date": "2026-12-08T17:13:46.265Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 342.803,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483386
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7731
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-desktop-1",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "desktop",
+      "lauf": 1,
+      "date": "2026-12-08T17:13:56.730Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 340.395,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 485
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1925
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "start-mobil-2",
+      "seite": "start",
+      "route": "/",
+      "geraet": "mobil",
+      "lauf": 2,
+      "date": "2026-12-08T17:14:07.078Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1243.3345,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-mobil-2",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "mobil",
+      "lauf": 2,
+      "date": "2026-12-08T17:14:17.153Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1249.675,
+      "tbt": 36,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-mobil-2",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "mobil",
+      "lauf": 2,
+      "date": "2026-12-08T17:14:52.058Z",
+      "performance": 99,
+      "accessibility": 100,
+      "lcp": 1410.874,
+      "tbt": 121,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483387
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7731
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-mobil-2",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "mobil",
+      "lauf": 2,
+      "date": "2026-12-08T17:15:03.194Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1388.9095,
+      "tbt": 22,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "start-desktop-2",
+      "seite": "start",
+      "route": "/",
+      "geraet": "desktop",
+      "lauf": 2,
+      "date": "2026-12-08T17:15:13.883Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 340.0605,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-desktop-2",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "desktop",
+      "lauf": 2,
+      "date": "2026-12-08T17:15:23.974Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 338.446,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-desktop-2",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "desktop",
+      "lauf": 2,
+      "date": "2026-12-08T17:15:56.313Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 343.981,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483386
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7731
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-desktop-2",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "desktop",
+      "lauf": 2,
+      "date": "2026-12-08T17:16:06.812Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 339.7185,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "start-mobil-3",
+      "seite": "start",
+      "route": "/",
+      "geraet": "mobil",
+      "lauf": 3,
+      "date": "2026-12-08T17:16:17.146Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1238.8690000000001,
+      "tbt": 35,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-mobil-3",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "mobil",
+      "lauf": 3,
+      "date": "2026-12-08T17:16:27.369Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1247.271,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-mobil-3",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "mobil",
+      "lauf": 3,
+      "date": "2026-12-08T17:17:01.261Z",
+      "performance": 99,
+      "accessibility": 100,
+      "lcp": 1396.726,
+      "tbt": 103,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483387
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7731
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-mobil-3",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "mobil",
+      "lauf": 3,
+      "date": "2026-12-08T17:17:11.684Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 1301.614,
+      "tbt": 25,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1924
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "start-desktop-3",
+      "seite": "start",
+      "route": "/",
+      "geraet": "desktop",
+      "lauf": 3,
+      "date": "2026-12-08T17:17:22.279Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 343.3135,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "seen-desktop-3",
+      "seite": "seen",
+      "route": "/seen",
+      "geraet": "desktop",
+      "lauf": 3,
+      "date": "2026-12-08T17:17:32.336Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 340.452,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1930
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "attersee-desktop-3",
+      "seite": "attersee",
+      "route": "/seen/attersee",
+      "geraet": "desktop",
+      "lauf": 3,
+      "date": "2026-12-08T17:18:06.985Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 358.305,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 483387
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 7730
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    },
+    {
+      "name": "berater-desktop-3",
+      "seite": "berater",
+      "route": "/berater",
+      "geraet": "desktop",
+      "lauf": 3,
+      "date": "2026-12-08T17:18:17.783Z",
+      "performance": 100,
+      "accessibility": 100,
+      "lcp": 341.541,
+      "tbt": 0,
+      "cls": 0,
+      "warnings": [],
+      "failedRequests": [],
+      "providerRequests": [
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 424
+        },
+        {
+          "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1121
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 486
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 487
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 490
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 489
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 488
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1920
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1921
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1926
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1924
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1928
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1929
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1927
+        },
+        {
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "status": 200,
+          "finished": true,
+          "resourceSize": 1925
+        }
+      ],
+      "diagrammGeladen": false,
+      "violations": []
+    }
+  ],
+  "lighthouse": "13.6.0",
+  "chrome": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}

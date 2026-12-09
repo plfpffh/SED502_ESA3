@@ -1,9 +1,8 @@
 {
-  "date": "2026-11-28",
-  "sourceCommit": "02781c9",
-  "environment": "Lokaler Produktions-Build in Chrome 158, nachgebildete APIs",
+  "date": "2026-12-08T17:18:50.205Z",
+  "sourceCommit": "8980fb058847f207415d3c6be964b27abf1ae4c0",
+  "url": "https://sed-502-esa-3-kohl.vercel.app",
   "tool": "axe-core",
-  "version": "4.14.0",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -12,1182 +11,3073 @@
     "wcag22aa",
     "best-practice"
   ],
+  "dataStrategy": "Produktions-App. Echte GET-Antworten werden einmal abgerufen und für weitere Ansichten unverändert wiederverwendet. Gesonderte Fehler- und KI-Zustände verwenden ausdrücklich Testantworten.",
   "runs": [
     {
       "route": "/",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 41,
       "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "light",
       "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 45,
-      "inapplicableRules": 46,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "light",
       "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 41,
-      "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 10,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 320,
       "theme": "light",
-      "state": "Frosttage-Tabelle offen",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 118,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 116
         }
       ],
       "passedRules": 50,
       "inapplicableRules": 41,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/seen/attersee",
-      "viewport": 320,
-      "theme": "light",
-      "state": "Detail KI-Freischaltung",
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 100,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 54,
-      "inapplicableRules": 37,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 320,
       "theme": "light",
-      "state": "Wohnort ungültig",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "light",
-      "state": "Zugangscode leer",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "light",
-      "state": "Zugangscode falsch",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "light",
-      "state": "KI-Antwort mit langem Text",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/impressum",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/datenschutz",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 32,
       "inapplicableRules": 59,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 320,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/unbekannt",
       "viewport": 320,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 41,
       "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "dark",
       "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 45,
-      "inapplicableRules": 46,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 320,
       "theme": "dark",
       "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 41,
-      "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 10,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 320,
       "theme": "dark",
-      "state": "Frosttage-Tabelle offen",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 118,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 116
         }
       ],
       "passedRules": 50,
       "inapplicableRules": 41,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/seen/attersee",
-      "viewport": 320,
-      "theme": "dark",
-      "state": "Detail KI-Freischaltung",
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 100,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 54,
-      "inapplicableRules": 37,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 320,
       "theme": "dark",
-      "state": "Wohnort ungültig",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "dark",
-      "state": "Zugangscode leer",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "dark",
-      "state": "Zugangscode falsch",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 320,
-      "theme": "dark",
-      "state": "KI-Antwort mit langem Text",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/impressum",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/datenschutz",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 32,
       "inapplicableRules": 59,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/unbekannt",
       "viewport": 320,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 41,
+      "inapplicableRules": 50,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 17
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 133
+        }
+      ],
+      "passedRules": 50,
+      "inapplicableRules": 41,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/berater",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 40,
+      "inapplicableRules": 51,
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/berater",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 40,
+      "inapplicableRules": 51,
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/impressum",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/datenschutz",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 32,
+      "inapplicableRules": 59,
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 768,
+      "theme": "light",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/unbekannt",
+      "viewport": 768,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 41,
+      "inapplicableRules": 50,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 17
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 133
+        }
+      ],
+      "passedRules": 50,
+      "inapplicableRules": 41,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/berater",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 40,
+      "inapplicableRules": 51,
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/berater",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 40,
+      "inapplicableRules": 51,
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/impressum",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/datenschutz",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 32,
+      "inapplicableRules": 59,
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/unbekannt",
+      "viewport": 768,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 31,
+      "inapplicableRules": 60,
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 41,
       "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "light",
       "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 45,
-      "inapplicableRules": 46,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "light",
       "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 41,
-      "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 22,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 1280,
       "theme": "light",
-      "state": "Frosttage-Tabelle offen",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 140,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 140
         }
       ],
       "passedRules": 50,
       "inapplicableRules": 41,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/seen/attersee",
-      "viewport": 1280,
-      "theme": "light",
-      "state": "Detail KI-Freischaltung",
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 124,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 54,
-      "inapplicableRules": 37,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 1280,
       "theme": "light",
-      "state": "Wohnort ungültig",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "light",
-      "state": "Zugangscode leer",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "light",
-      "state": "Zugangscode falsch",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "light",
-      "state": "KI-Antwort mit langem Text",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/impressum",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/datenschutz",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 32,
       "inapplicableRules": 59,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/unbekannt",
       "viewport": 1280,
       "theme": "light",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 41,
       "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "dark",
       "state": "Eissport-Filter",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 45,
-      "inapplicableRules": 46,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen",
       "viewport": 1280,
       "theme": "dark",
       "state": "Messstellen aufgeklappt",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
-      "passedRules": 41,
-      "inapplicableRules": 50,
-      "horizontalOverflow": false
+      "passedRules": 42,
+      "inapplicableRules": 49,
+      "horizontalOverflow": false,
+      "title": "Seen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 22,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/seen/attersee",
       "viewport": 1280,
       "theme": "dark",
-      "state": "Frosttage-Tabelle offen",
+      "state": "Grafik sichtbar und mit Pfeiltaste bedient",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 140,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "Frosttage-Tabelle geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 140
         }
       ],
       "passedRules": 50,
       "inapplicableRules": 41,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/seen/attersee",
-      "viewport": 1280,
-      "theme": "dark",
-      "state": "Detail KI-Freischaltung",
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "affectedNodes": 124,
-          "exampleSelectors": [
-            [
-              ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"102.93333333333334\"][dy=\"0.71em\"]"
-            ],
-            [
-              "tspan[x=\"169.86666666666667\"][dy=\"0.71em\"]"
-            ]
-          ],
-          "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
-          "review": "Die gerenderten SVG-Farben wurden separat nachgerechnet. Kontrast hell 6,46:1, dunkel 7,15:1."
-        }
-      ],
-      "passedRules": 54,
-      "inapplicableRules": 37,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/berater",
       "viewport": 1280,
       "theme": "dark",
-      "state": "Wohnort ungültig",
+      "state": "Ungültiger Wohnort und Fokus auf Fehlerfeld",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 40,
       "inapplicableRules": 51,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "dark",
-      "state": "Zugangscode leer",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "dark",
-      "state": "Zugangscode falsch",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
-    },
-    {
-      "route": "/berater",
-      "viewport": 1280,
-      "theme": "dark",
-      "state": "KI-Antwort mit langem Text",
-      "violations": [],
-      "incomplete": [],
-      "passedRules": 44,
-      "inapplicableRules": 47,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "KI-Berater – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/impressum",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Impressum – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/datenschutz",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 32,
       "inapplicableRules": 59,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Datenschutz – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/lizenzen",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "Alle 45 Paket-Lizenztexte geöffnet",
+      "data": "Echte aufgezeichnete Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 34,
+      "inapplicableRules": 57,
+      "horizontalOverflow": false,
+      "title": "Lizenzen – Seen im Klimawandel",
+      "h1": 1
     },
     {
       "route": "/unbekannt",
       "viewport": 1280,
       "theme": "dark",
       "state": "geladen",
+      "data": "Echte aufgezeichnete Antworten",
       "violations": [],
       "incomplete": [],
       "passedRules": 31,
       "inapplicableRules": 60,
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "title": "Seite nicht gefunden – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "KI-Kontingent aufgebraucht",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Leerer Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Falscher Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 403",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 48,
+      "inapplicableRules": 43,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Akzeptierter Testcode und langer Antworttext",
+      "data": "Nachgebildete KI-Antwort HTTP 200",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "KI-Anfrage abgebrochen",
+      "data": "Nachgebildete verzögerte KI-Antwort",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "KI-Kontingent aufgebraucht",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "Leerer Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "Falscher Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 403",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 48,
+      "inapplicableRules": 43,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "Akzeptierter Testcode und langer Antworttext",
+      "data": "Nachgebildete KI-Antwort HTTP 200",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "dark",
+      "state": "KI-Anfrage abgebrochen",
+      "data": "Nachgebildete verzögerte KI-Antwort",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 10
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "KI-Kontingent aufgebraucht",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "Leerer Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "Falscher Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 403",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 48,
+      "inapplicableRules": 43,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "Akzeptierter Testcode und langer Antworttext",
+      "data": "Nachgebildete KI-Antwort HTTP 200",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "light",
+      "state": "KI-Anfrage abgebrochen",
+      "data": "Nachgebildete verzögerte KI-Antwort",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "KI-Kontingent aufgebraucht",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "Leerer Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 47,
+      "inapplicableRules": 44,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "Falscher Zugangscode",
+      "data": "Nachgebildete KI-Antwort HTTP 403",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 48,
+      "inapplicableRules": 43,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "Akzeptierter Testcode und langer Antworttext",
+      "data": "Nachgebildete KI-Antwort HTTP 200",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 1280,
+      "theme": "dark",
+      "state": "KI-Anfrage abgebrochen",
+      "data": "Nachgebildete verzögerte KI-Antwort",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affectedNodes": 22
+        }
+      ],
+      "passedRules": 44,
+      "inapplicableRules": 47,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Open-Meteo-Limit",
+      "data": "Nachgebildete Archiv-Antwort HTTP 429",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Archiv nach Wiederholen verfügbar",
+      "data": "Echte aufgezeichnete Archiv-Antworten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Landesquellen nicht verfügbar",
+      "data": "Nachgebildete Proxy-Antworten HTTP 503",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
+    },
+    {
+      "route": "/seen/attersee",
+      "viewport": 320,
+      "theme": "light",
+      "state": "Fehlende Wassertemperaturen",
+      "data": "Nachgebildete leere Messdaten",
+      "violations": [],
+      "incomplete": [],
+      "passedRules": 43,
+      "inapplicableRules": 48,
+      "horizontalOverflow": false,
+      "title": "Attersee – Seen im Klimawandel",
+      "h1": 1
     }
   ],
-  "keyboardChecks": [
+  "keyboard": [
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 3,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/seen",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 72,
-      "focusProblems": []
+      "tabStops": 40,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/seen/attersee",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 11,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/berater",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 18,
-      "focusProblems": []
+      "tabStops": 13,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/impressum",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 6,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "light",
       "route": "/datenschutz",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 12,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
+      "route": "/lizenzen",
+      "width": 320,
       "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
       "route": "/unbekannt",
+      "width": 320,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
       "tabStops": 8,
-      "focusProblems": []
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 3,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/seen",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 72,
-      "focusProblems": []
+      "tabStops": 40,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/seen/attersee",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 11,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/berater",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 18,
-      "focusProblems": []
+      "tabStops": 13,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/impressum",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 6,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
-      "theme": "dark",
       "route": "/datenschutz",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 12,
+      "missingOutline": []
     },
     {
-      "viewport": 320,
+      "route": "/lizenzen",
+      "width": 320,
       "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
       "route": "/unbekannt",
+      "width": 320,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
       "tabStops": 8,
-      "focusProblems": []
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 3,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/seen",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 72,
-      "focusProblems": []
+      "tabStops": 40,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/seen/attersee",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 11,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/berater",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 18,
-      "focusProblems": []
+      "tabStops": 13,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/impressum",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 6,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "light",
       "route": "/datenschutz",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 12,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
+      "route": "/lizenzen",
+      "width": 768,
       "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
       "route": "/unbekannt",
+      "width": 768,
+      "theme": "light",
+      "firstTabSkip": true,
       "skipLink": true,
       "tabStops": 8,
-      "focusProblems": []
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 3,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/seen",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 72,
-      "focusProblems": []
+      "tabStops": 40,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/seen/attersee",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 11,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/berater",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 18,
-      "focusProblems": []
+      "tabStops": 13,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/impressum",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 6,
-      "focusProblems": []
+      "tabStops": 9,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/datenschutz",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
-      "tabStops": 16,
-      "focusProblems": []
+      "tabStops": 12,
+      "missingOutline": []
     },
     {
-      "viewport": 1280,
+      "route": "/lizenzen",
+      "width": 768,
       "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
       "route": "/unbekannt",
+      "width": 768,
+      "theme": "dark",
+      "firstTabSkip": true,
       "skipLink": true,
       "tabStops": 8,
-      "focusProblems": []
+      "missingOutline": []
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 9,
+      "missingOutline": []
+    },
+    {
+      "route": "/seen",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 40,
+      "missingOutline": []
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 11,
+      "missingOutline": []
+    },
+    {
+      "route": "/berater",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 13,
+      "missingOutline": []
+    },
+    {
+      "route": "/impressum",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 9,
+      "missingOutline": []
+    },
+    {
+      "route": "/datenschutz",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 12,
+      "missingOutline": []
+    },
+    {
+      "route": "/lizenzen",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
+      "route": "/unbekannt",
+      "width": 1280,
+      "theme": "light",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 8,
+      "missingOutline": []
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 9,
+      "missingOutline": []
+    },
+    {
+      "route": "/seen",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 40,
+      "missingOutline": []
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 11,
+      "missingOutline": []
+    },
+    {
+      "route": "/berater",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 13,
+      "missingOutline": []
+    },
+    {
+      "route": "/impressum",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 9,
+      "missingOutline": []
+    },
+    {
+      "route": "/datenschutz",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 12,
+      "missingOutline": []
+    },
+    {
+      "route": "/lizenzen",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 75,
+      "missingOutline": []
+    },
+    {
+      "route": "/unbekannt",
+      "width": 1280,
+      "theme": "dark",
+      "firstTabSkip": true,
+      "skipLink": true,
+      "tabStops": 8,
+      "missingOutline": []
     }
   ],
-  "svgContrastChecks": [
+  "responsive": [
     {
-      "viewport": 320,
+      "route": "/",
+      "width": 320,
       "theme": "light",
-      "route": "/seen/attersee",
-      "contrast": [
-        {
-          "foreground": "rgb(82, 96, 109)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 6.456092605221279
-        }
-      ]
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
     },
     {
-      "viewport": 320,
-      "theme": "dark",
-      "route": "/seen/attersee",
-      "contrast": [
-        {
-          "foreground": "rgb(154, 165, 177)",
-          "background": "rgb(18, 24, 29)",
-          "ratio": 7.146594656855748
-        }
-      ]
-    },
-    {
-      "viewport": 1280,
+      "route": "/seen",
+      "width": 320,
       "theme": "light",
-      "route": "/seen/attersee",
-      "contrast": [
-        {
-          "foreground": "rgb(82, 96, 109)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 6.456092605221279
-        }
-      ]
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
     },
     {
-      "viewport": 1280,
-      "theme": "dark",
       "route": "/seen/attersee",
-      "contrast": [
-        {
-          "foreground": "rgb(154, 165, 177)",
-          "background": "rgb(18, 24, 29)",
-          "ratio": 7.146594656855748
-        }
-      ]
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 320,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 320,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 768,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 768,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 1280,
+      "theme": "light",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 1280,
+      "theme": "dark",
+      "type": "200 Prozent Schriftgröße",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 160,
+      "deviceWidth": 320,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 384,
+      "deviceWidth": 768,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/seen/attersee",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/berater",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/impressum",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/datenschutz",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/lizenzen",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
+    },
+    {
+      "route": "/unbekannt",
+      "width": 640,
+      "deviceWidth": 1280,
+      "type": "Reflow-Simulation für 200 Prozent Browserzoom durch halbierte CSS-Breite",
+      "overflow": false
     }
-  ]
+  ],
+  "routing": [
+    {
+      "route": "/",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Seen im Klimawandel – Salzburg & Oberösterreich"
+    },
+    {
+      "route": "/seen",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Seen – Seen im Klimawandel"
+    },
+    {
+      "route": "/seen/attersee",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Attersee – Seen im Klimawandel"
+    },
+    {
+      "route": "/berater",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "KI-Berater – Seen im Klimawandel"
+    },
+    {
+      "route": "/impressum",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Impressum – Seen im Klimawandel"
+    },
+    {
+      "route": "/datenschutz",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Datenschutz – Seen im Klimawandel"
+    },
+    {
+      "route": "/lizenzen",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Lizenzen – Seen im Klimawandel"
+    },
+    {
+      "route": "/unbekannt",
+      "directStatus": 200,
+      "reloadStatus": 200,
+      "title": "Seite nicht gefunden – Seen im Klimawandel"
+    },
+    {
+      "type": "Navigation, Browser zurück und vor",
+      "passed": true
+    }
+  ],
+  "contrasts": [
+    {
+      "width": 320,
+      "theme": "light",
+      "text": "rgb(82, 96, 109)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(255, 255, 255)",
+      "ratio": 6.456092605221279
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "text": "rgb(154, 165, 177)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(18, 24, 29)",
+      "ratio": 7.146594656855748
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "text": "rgb(82, 96, 109)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(255, 255, 255)",
+      "ratio": 6.456092605221279
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "text": "rgb(154, 165, 177)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(18, 24, 29)",
+      "ratio": 7.146594656855748
+    },
+    {
+      "width": 1280,
+      "theme": "light",
+      "text": "rgb(82, 96, 109)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(255, 255, 255)",
+      "ratio": 6.456092605221279
+    },
+    {
+      "width": 1280,
+      "theme": "dark",
+      "text": "rgb(154, 165, 177)",
+      "background": "rgba(0, 0, 0, 0)",
+      "rootBackground": "rgb(18, 24, 29)",
+      "ratio": 7.146594656855748
+    }
+  ],
+  "api": [
+    {
+      "test": "Formal gültiger falscher Zugangscode",
+      "status": 403,
+      "body": {
+        "fehler": "Der Zugangscode ist nicht gültig.",
+        "kennung": "CODE_UNGUELTIG"
+      }
+    },
+    {
+      "test": "Ungültige leere Anfrage",
+      "status": 400,
+      "body": {
+        "fehler": "Die Anfrage an die KI ist ungültig."
+      }
+    },
+    {
+      "test": "Nicht erlaubte GET-Methode",
+      "status": 405,
+      "body": {
+        "fehler": "Die KI kann nur mit POST angefragt werden."
+      }
+    },
+    {
+      "test": "Ein echter Gemini-Aufruf ohne Zugangscode",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "chunks": [
+        8805,
+        8864,
+        8961,
+        9032,
+        9870
+      ],
+      "bytes": 445,
+      "totalMs": 9871
+    }
+  ],
+  "pageErrors": [],
+  "version": "4.14.0",
+  "chrome": "158.0.8127.37",
+  "network": [
+    {
+      "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+      "status": 200,
+      "bytes": 424,
+      "date": "2026-12-08T17:18:51.100Z"
+    },
+    {
+      "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+      "status": 200,
+      "bytes": 1121,
+      "date": "2026-12-08T17:18:51.111Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.87&longitude=13.54&elevation=469&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1929,
+      "date": "2026-12-08T17:18:52.452Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.86&longitude=13.8&elevation=422&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1930,
+      "date": "2026-12-08T17:18:52.456Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.82&longitude=13.38&elevation=481&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1928,
+      "date": "2026-12-08T17:18:52.459Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.74&longitude=13.44&elevation=538&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1920,
+      "date": "2026-12-08T17:18:52.463Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.58&longitude=13.66&elevation=508&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1920,
+      "date": "2026-12-08T17:18:52.483Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.96&longitude=13.08&elevation=503&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1930,
+      "date": "2026-12-08T17:18:52.486Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.91&longitude=13.18&elevation=505&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1925,
+      "date": "2026-12-08T17:18:52.487Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.31&longitude=12.8&elevation=750&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1926,
+      "date": "2026-12-08T17:18:52.491Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.97&longitude=13.12&elevation=503&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1929,
+      "date": "2026-12-08T17:18:52.510Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.91&longitude=13.3&elevation=553&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1928,
+      "date": "2026-12-08T17:18:52.515Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.8&longitude=13.28&elevation=663&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1928,
+      "date": "2026-12-08T17:18:52.518Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.99&longitude=13.09&elevation=503&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1929,
+      "date": "2026-12-08T17:18:52.518Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.75&longitude=13.96&elevation=589&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1927,
+      "date": "2026-12-08T17:18:52.539Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=48.06&longitude=12.92&elevation=457&daily=temperature_2m_mean&past_days=92&forecast_days=1&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 1926,
+      "date": "2026-12-08T17:18:52.543Z"
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.87&longitude=13.54&elevation=469&start_date=2025-06-01&end_date=2026-02-28&daily=temperature_2m_min%2Ctemperature_2m_max%2Ctemperature_2m_mean&timezone=Europe%2FVienna&temperature_unit=celsius&models=era5",
+      "status": 200,
+      "bytes": 7731,
+      "date": "2026-12-08T17:18:54.278Z"
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.87&longitude=13.54&elevation=469&start_date=1950-12-01&end_date=2026-02-28&daily=temperature_2m_min&timezone=Europe%2FVienna&temperature_unit=celsius&models=era5",
+      "status": 200,
+      "bytes": 483387,
+      "date": "2026-12-08T17:18:54.377Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.87&longitude=13.54&elevation=469&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.286Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.86&longitude=13.8&elevation=422&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.293Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.74&longitude=13.44&elevation=538&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.293Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.82&longitude=13.38&elevation=481&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.293Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.58&longitude=13.66&elevation=508&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 489,
+      "date": "2026-12-08T17:18:56.322Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.91&longitude=13.18&elevation=505&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.337Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.96&longitude=13.08&elevation=503&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 488,
+      "date": "2026-12-08T17:18:56.337Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.31&longitude=12.8&elevation=750&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 490,
+      "date": "2026-12-08T17:18:56.337Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.97&longitude=13.12&elevation=503&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 483,
+      "date": "2026-12-08T17:18:56.361Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.8&longitude=13.28&elevation=663&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 490,
+      "date": "2026-12-08T17:18:56.368Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.99&longitude=13.09&elevation=503&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 487,
+      "date": "2026-12-08T17:18:56.370Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.91&longitude=13.3&elevation=553&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 489,
+      "date": "2026-12-08T17:18:56.371Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=47.75&longitude=13.96&elevation=589&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 489,
+      "date": "2026-12-08T17:18:56.389Z"
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=48.06&longitude=12.92&elevation=457&daily=temperature_2m_min%2Ctemperature_2m_max&forecast_days=7&timezone=Europe%2FVienna&temperature_unit=celsius",
+      "status": 200,
+      "bytes": 488,
+      "date": "2026-12-08T17:18:56.399Z"
+    },
+    {
+      "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydris-salzburg",
+      "status": 200,
+      "bytes": 424,
+      "date": "2026-12-08T17:21:25.091Z"
+    },
+    {
+      "url": "https://sed-502-esa-3-kohl.vercel.app/api/hydro-ooe",
+      "status": 200,
+      "bytes": 1121,
+      "date": "2026-12-08T17:21:25.133Z"
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.87&longitude=13.54&elevation=469&start_date=2025-06-01&end_date=2026-02-28&daily=temperature_2m_min%2Ctemperature_2m_max%2Ctemperature_2m_mean&timezone=Europe%2FVienna&temperature_unit=celsius&models=era5",
+      "status": 200,
+      "bytes": 7731,
+      "date": "2026-12-08T17:21:25.230Z"
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.87&longitude=13.54&elevation=469&start_date=1950-12-01&end_date=2026-02-28&daily=temperature_2m_min&timezone=Europe%2FVienna&temperature_unit=celsius&models=era5",
+      "status": 200,
+      "bytes": 483387,
+      "date": "2026-12-08T17:21:25.330Z"
+    }
+  ],
+  "realGeminiRequestsAttempted": 2,
+  "technicalChecks": {
+    "build": "Ohne Fehler und Warnungen",
+    "lint": "Ohne Fehler und Warnungen",
+    "testsPassed": 202,
+    "licenseReport": "45 Laufzeit-Abhängigkeiten, Bericht aktuell und alle Lizenzen erlaubt",
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "ci": {
+      "name": "pruefen",
+      "conclusion": "success",
+      "url": "https://github.com/plfpffh/SED502_ESA3/actions/runs/48007967460/job/147278671713"
+    },
+    "sbom": {
+      "name": "sbom",
+      "bytes": 8625,
+      "expired": false
+    },
+    "productionAssets": "Alle 17 veröffentlichten Assets bytegleich mit dem Build von 8980fb0",
+    "envHistory": "git log --all -- .env ist leer"
+  },
+  "manualResolution": {
+    "rule": "color-contrast",
+    "affectedRuns": 24,
+    "reason": "axe kann den SVG-Hintergrund beziehungsweise sehr kurzen Achsentext nicht zuverlässig bestimmen",
+    "method": "Gerenderte Textfarbe und Seitenhintergrund ausgelesen, WCAG-Kontrast berechnet, mobile Diagramme in beiden Farbschemata visuell geprüft",
+    "lightRatio": 6.456092605221279,
+    "darkRatio": 7.146594656855748,
+    "confirmedViolation": false,
+    "exampleNodes": [
+      {
+        "target": [
+          ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > .recharts-cartesian-axis-tick-value[y=\"276\"][text-anchor=\"middle\"] > tspan[dy=\"0.71em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "tspan[x=\"98.93333333333334\"][dy=\"0.71em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "tspan[x=\"161.86666666666667\"][dy=\"0.71em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "tspan[x=\"272\"][dy=\"0.71em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "tspan[dy=\"0em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          ".recharts-cartesian-axis-tick-value[text-anchor=\"end\"][y=\"268\"] > tspan[dy=\"0.355em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+      },
+      {
+        "target": [
+          "text[y=\"204\"] > tspan[dy=\"0.355em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "text[y=\"140\"] > tspan[dy=\"0.355em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          "text[y=\"76\"] > tspan[dy=\"0.355em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      },
+      {
+        "target": [
+          ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(5) > .recharts-cartesian-axis-tick-value[text-anchor=\"end\"][stroke=\"none\"] > tspan[dy=\"0.355em\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+      }
+    ]
+  },
+  "remainingManualChecks": [
+    "Bedienung und Ansagen mit tatsächlichem Screenreader",
+    "Gegenseitiger Tastaturtest durch beide Gruppenmitglieder",
+    "Vercel-Build-Log und private Einstellungen durch Person A",
+    "Redis-Ausfall auf geschützter Preview durch Person A",
+    "KI-Zugangscode aus dem Abgabetext und Tagesgrenze am Abgabetag",
+    "Persönlicher Rückblick je Person und Abgabe"
+  ],
+  "reportFormat": "Zusammenfassung aller Prüfzustände. Die vollständigen axe-Ausgaben mit allen betroffenen DOM-Knoten wurden temporär außerhalb des Repositorys gespeichert."
 }
