@@ -67,9 +67,11 @@ npm run lizenzen:pruefen  # nur prüfen, ob der Lizenzbericht aktuell ist (läuf
 Die App läuft auf **Vercel** (Hobby-Plan), verbunden mit diesem GitHub-Repository:
 
 - **Production:** jeder Merge auf `main` → <https://sed-502-esa-3-kohl.vercel.app/>
-- **Preview:** jeder Pull Request bekommt eine eigene Vorschau-URL, die Vercel im Pull Request verlinkt. Die Vorschau ist mit Vercel-Login geschützt und wird von Person A geprüft. Der gegenseitige Code- und Darstellungsreview erfolgt lokal.
+- **Preview:** jeder Pull Request bekommt eine eigene Vorschau-URL, die Vercel im Pull Request verlinkt. Die Vorschau ist mit Vercel-Login geschützt, damit offene Pull Requests keinen weiteren öffentlichen Zugang zur KI bieten. Code und Darstellung haben wir deshalb im Review lokal mit `npm run dev` geprüft.
 
 Vercel erkennt Vite und führt `npm run build` aus. Die Funktionen in `api/` laufen als Vercel Functions mit Node.js 26.
+
+**Build-Log:** Der Build selbst läuft auf Vercel in den USA (`iad1`). Die Region aus `vercel.json` gilt für die Functions zur Laufzeit. Die Meldung `npm warn Unknown env config "cache-dir"` im Log stammt aus der Build-Umgebung von Vercel, nicht aus dem Projekt: Es gibt keine `.npmrc`, und lokal wie in der CI läuft `npm run build` ohne Warnung.
 
 **[`vercel.json`](vercel.json)**
 - `"regions": ["fra1"]`: Die Functions laufen in Frankfurt, nahe bei den Nutzer\*innen und den Landesdiensten.
@@ -91,7 +93,7 @@ Neue oder geänderte Variablen gelten erst nach einem neuen Deployment.
 
 Das Layout ist ab 320 px ausgelegt und verwendet gemeinsame Breakpoints bei 48 und 64 rem. Ein helles und ein dunkles Farbschema, gut sichtbare Fokusrahmen sowie ein Sprunglink erleichtern die Bedienung. Formularfelder sind mit den zugehörigen Fehlertexten verknüpft.
 
-Die Abschlussprüfung vom 09.12.2026 umfasst **108 axe-Prüfungen auf acht Routen** bei 320, 768 und 1280 px im hellen und dunklen Farbschema. Es gab keine bestätigten Verstöße. Weitere 72 Darstellungsprüfungen mit vergrößerter Schrift und simuliertem Zoom-Reflow zeigten keinen horizontalen Überlauf. Sprunglink, Fokus, Formularfehler, Diagramm und Tabelle wurden per automatisierter Tastatursteuerung geprüft. Durchführung, SVG-Kontrastnachprüfung und noch offene persönliche Prüfungen stehen in [doc/accessibility-audit.md](doc/accessibility-audit.md).
+Die Abschlussprüfung vom 09.12.2026 umfasst **108 axe-Prüfungen auf acht Routen** bei 320, 768 und 1280 px im hellen und dunklen Farbschema. Es gab keine bestätigten Verstöße. Weitere 72 Darstellungsprüfungen mit vergrößerter Schrift und simuliertem Zoom-Reflow zeigten keinen horizontalen Überlauf. Sprunglink, Fokus, Formularfehler, Diagramm und Tabelle wurden per automatisierter Tastatursteuerung geprüft. Durchführung, SVG-Kontrastnachprüfung und die Live-Tests von Kontingent, Zugangscode und Redis-Ausfall stehen in [doc/accessibility-audit.md](doc/accessibility-audit.md).
 
 ## Performance
 
@@ -154,10 +156,10 @@ Hydris und der Hydrographische Dienst OÖ sind **keine offiziell dokumentierten 
 
 | Person | Beiträge |
 | --- | --- |
-| plfpffh (Person A) | Vercel-Deployment, Code Splitting der Seiten, Seitentitel, Navigation und Sprunglink, KI-Tageskontingent mit Redis und Zugangscode, Lizenzseite und Lizenzprüfung in der CI, eigene Komponenten |
+| plfpffh (Person A) | Vercel-Deployment, Code Splitting der Seiten, Seitentitel, Navigation (mobil) und Sprunglink, KI-Tageskontingent mit Redis und Zugangscode, Lizenzseite, Lizenzprüfung, `npm audit` und SBOM in der CI, eigene Seiten und Komponenten, README Deployment, Sicherheit und Nutzungsrechte |
 | cchhrriiss (Person B) | Grundlayout, Kontraste und Fokus, Formularvalidierung und KI-Freischaltung, Impressum und Datenschutz, Datenlizenzrecherche, Performance-Optimierung, Lighthouse und Accessibility-Audit samt Dokumentation, eigene Komponenten |
 
-Die [ESA-3-Planung](doc/ESA3-Planung.md) enthält die Aufgabenpakete und die Abgabecheckliste. Die gegenseitigen Reviews und die eigenen Rückblicke gehören zu den gemeinsamen Abschlussaufgaben.
+Jeden Pull Request hat die jeweils andere Person reviewt. Die Endredaktion von README und Dokumentation haben wir gemeinsam gemacht. Die Angaben zum AI-Einsatz und den Rückblick hat jede Person für sich geschrieben.
 
 ### Grundlage aus ESA 2
 
@@ -177,20 +179,12 @@ Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Se
 - **plfpffh:** Hooks `useFetch`, `useSeeMessungen`, `useSeenAuswahl`, `useKaelteserien`, `useStammdaten`; Komponenten `SeeKarte`, `SeenFilter`, `MindestwertFilter`, `Kennzahlen`, `Ladeanimation`, `FehlerMeldung`, `Navigation`; `utils/fetchJSON.ts`
 - **cchhrriiss:** Hooks `useKlimatrend`, `usePrognose`, `useSeeDetail`, `useBeraterDaten`, `useBeraterAnfrage`; Komponenten `KlimaDiagramm`, `Klimatrend`, `SeeInformationen`, `KiAntwort`, `BeraterFormular`, `BeraterDatengrundlage`, `BeraterEmpfehlung`
 
-**Abschlussprüfung (03.11.2026):** Bei den Tests vor der Abgabe sind einige Fehler aufgefallen. plfpffh hat sie behoben, teils im Code von cchhrriiss, der sie im Pull Request reviewt hat:
-- Zwei Fehler in der KI-Anbindung (Umlaute, von Gemini blockierte Anfragen), gefunden von cchhrriiss
-- Der Eissport-Modus zeigt die **aktuelle** Kälteserie statt der des letzten Winters (ersetzt `useKlimaAlle` von cchhrriiss)
-- Der KI-Berater empfiehlt nur noch Seen, die das Kriterium erfüllen. Ob ein See passt, berechnet der Code
-- Open-Meteo: Die Detailseite verbraucht nur noch ein Drittel des Kontingents, zu viele gleichzeitige Anfragen werden vermieden
-- Der Filter der Seenliste bleibt beim Wechsel auf eine Detailseite erhalten
-- Lange Seiten sind nach Kompendium Modul 04 in kleinere Komponenten aufgeteilt, das Drei-Schichten-Modell ist mit einem Test abgesichert
-
 ## Vorgehen in der Gruppe
 
 1. **Gemeinsamer Vertrag zuerst:** Zu Beginn haben wir die Datentypen und Funktionssignaturen gemeinsam festgelegt (`src/typen/`, insbesondere `schnittstellen.ts`). Beide Landesadapter liefern dasselbe Format, die Seiten bauen auf denselben Typen auf. Danach konnte jede Person unabhängig arbeiten. Änderungen am Vertrag haben wir vorher abgesprochen.
 2. **Ein Teil pro Person:** jeweils von der Datenquelle über Logik und Hooks bis zur Seite (siehe Aufgabenverteilung).
 3. **Pull Requests mit Review:** `main` ist geschützt. Gearbeitet wurde auf eigenen Branches, gemergt nur per Pull Request mit Review durch die andere Person und grüner CI.
-4. **Planung im Repository:** Die Planung mit Aufgabenpaketen, Zeitplan und Checkliste lag während der Arbeit in `docs/PLANUNG.md` und ist in der Git-Historie erhalten. Ihre Ergebnisse sind in diese README eingeflossen.
+4. **Planung im Repository:** Die Planung mit Aufgabenpaketen, Zeitplan und Checkliste lag während der Arbeit im Repository, für ESA 2 in `docs/PLANUNG.md`, für ESA 3 in [`doc/ESA3-Planung.md`](https://github.com/plfpffh/SED502_ESA3/blob/7569cd2/doc/ESA3-Planung.md) (letzter Stand vor der Abgabe). Ihre Ergebnisse sind in diese README eingeflossen, die Dateien selbst bleiben in der Git-Historie erhalten.
 
 ## Bewusste Entscheidungen
 
@@ -202,6 +196,7 @@ Jede Person hat einen durchgehenden Teil von der Datenquelle bis zur fertigen Se
 | **Kennzahlen rechnet der Code, nicht die KI** | Frost-, Eis- und Hitzetage, Kälteserie und Eignung für Baden oder Eissport sind feste Definitionen. Die KI erklärt sie nur und erfindet keine Werte |
 | **Badeeinschätzung wie in ESA 1** | ab 24 °C „warm“, ab 20 °C „angenehm“, ab 16 °C „frisch“, darunter „kalt“. Ab 16 °C gilt ein See im KI-Berater als zum Baden geeignet |
 | **Google Gemini als LLM** (28.10.2026) | kostenloses Kontingent. Kompendium Modul 05 empfiehlt Studierenden ohne Budget Google Gemini oder Anthropic |
+| **Eigenes CSS statt Tailwind** | Farben, Abstände und das dunkle Farbschema als CSS-Variablen in `index.css` (Kompendium Modul 06). Das kommt ohne zusätzliche Abhängigkeit aus und hält die Klassennamen sprechend (`seenliste`, `filter`). Tailwind ist im Kompendium eine Möglichkeit, keine Vorgabe |
 | **API-Key nur auf dem Server** | Abweichung vom Kompendium, siehe Technische Details |
 | **Themen aus Modul 06–08 in ESA 3** | ESA 2 belegt die Module 01–05. Responsive Design, Verbesserungen der Barrierefreiheit, Lighthouse und das Deployment auf Vercel wurden in ESA 3 ergänzt. Ausnahmen (CI, Code Splitting) sind unter Technische Details begründet |
 
@@ -221,6 +216,8 @@ Die App hat keine Benutzerkonten und speichert keine personenbezogenen Daten. Sc
 | Versehentlicher Commit eines Geheimnisses | Key oder Code öffentlich im Repository | `.env` steht in `.gitignore`, `.env.example` enthält keine Werte. Der Zugangscode steht nirgends im Repository oder in Vercel | Einmal gepushte Geheimnisse bleiben in der Historie, dann sofort austauschen |
 | Ungeprüfte Änderung auf `main` | fehlerhafter oder unsicherer Code geht live | Ruleset: Merge nur per Pull Request mit Review der anderen Person und grünem CI-Check | – |
 
+**Live geprüft (Dezember 2026):** Nach 10 freien Anfragen erscheint das Freischalt-Formular, der Zugangscode wird angenommen, ein falscher Code mit `403` abgelehnt. Den Ausfall von Redis haben wir auf einer Preview mit absichtlich falscher Redis-Adresse geprobt: ohne Code gesperrt, mit Code nutzbar.
+
 Der Zugangscode wird im Browser nur im `sessionStorage` des Tabs gehalten, nie im `localStorage` und nie in der URL. Er geht über HTTPS im Header `X-KI-Zugangscode` an den Server.
 
 **Warum SHA-512 ohne Salt hier reicht:** Ein schneller Hash ist nur sicher, weil der Code 256 Bit Zufall enthält, ihn durchzuprobieren ist aussichtslos. Für ein von Menschen gewähltes Passwort wäre ein langsames Verfahren mit Salt nötig (Argon2, scrypt). Aus demselben Grund braucht es keine Sperre nach Fehlversuchen.
@@ -231,12 +228,19 @@ Der Zugangscode wird im Browser nur im `sessionStorage` des Tabs gehalten, nie i
 
 | Person | Tool | wofür | Ergebnis und eigene Prüfung |
 |---|---|---|---|
-| plfpffh | Claude Code (Anthropic, Claude Opus 5.5, September bis November 2026) | Pair Programming: Review, Refactoring, Ideenaustausch, Abgleich der Umsetzung mit Angabe und Kompendium Modul 01–05, Prüfung der aus ESA 1 übernommenen Dateien | Doku-Review: Prüfung, ob Planung und Aufgabenverteilung vollständig und ausgewogen sind |
+| plfpffh | Claude Code (Anthropic, Claude Opus 5.5, September bis Dezember 2026) | Pair Programming: Review, Refactoring, Ideenaustausch, Abgleich der Umsetzung mit Angabe und Kompendium Modul 01–08, Prüfung der aus ESA 1 und ESA 2 übernommenen Dateien | Doku-Review: Prüfung, ob Planung und Aufgabenverteilung vollständig und ausgewogen sind |
 | plfpffh | Claude Code | Prüfung der Angabe-PDFs (ESA 02 und ESA 03) auf versteckte Textstellen, bevor sie mit der KI abgeglichen werden | Keine versteckten Textstellen gefunden. Weißer Text kommt nur als sichtbare Schrift auf farbigem Hintergrund vor (Titelbalken, Tabellenköpfe) |
 | plfpffh | Claude Code | Dokumentation: Dateiköpfe, Kommentare und README-Texte | Bewusster Teil der Qualitätssicherung, siehe unten |
 | cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand Oktober/November/Dezember 2026 und GPT-6.2 Sol Stand November 2026) | Pair Programming (Review, Refactoring, Ideenaustausch, Beispielcode), Beantwortung von technischen Fragen, Fehlersuche, Initiale Erstellung für Tests, Teilweises Updaten vom PLANUNG.md und README.md, Erstellung der Prompts der KI-Einschätzung und des KI-Beraters | Alle generierten Inhalte wurden kritisch geprüft. Generierte Inhalte wurden anschließend manuell überarbeitet und/oder erweitert. |
 | cchhrriiss | Codex (OpenAI, GPT-6.2 Sol Stand November 2026) | Die Recherche zu den Datenlizenzen und den Datenschutzrechten wurde KI gestützt gemacht. Die Texte auf der Datenschutz Seite, wurden aus dieser Recherche KI-generiert. | Die Ergebnisse sind in den Dateien datenlizenzen.md und datenschutz-recherche.md enthalten. Texte für Datenschutzseite sind vorhanden. |
 | cchhrriiss | Codex (OpenAI, GPT-6.1 Sol Stand November und Dezember 2026) | Prüfungen der Webseite mit Lighthouse, axe-core, Browsersteuerung und API-Tests. Aktualisierung der Prüfberichte und Screenshots. Weiters wurde während der Entwicklung KI-gestützte Accessibility-Audits (noch ohne axe oder WAVE) gemacht, um die laufenden Änderungen zu bewerten. | Die Ergebnisse sind Dokumentiert und manuell geprüft. |
+
+**Konkrete Fälle aus ESA 3 (plfpffh):**
+- **Übernommen nach Prüfung:** ein eigenes Skript für den Lizenzbericht (`scripts/lizenzen.ts`) statt `rollup-plugin-license`, weil es dieselbe Liste für die Seite `/lizenzen` und für die Prüfung in der CI liefert. Vorher abgeglichen: Die 45 Pakete stimmen mit den Laufzeit-Abhängigkeiten in `package-lock.json` überein.
+- **Angepasst:** Die KI hatte in der Bedrohungsanalyse eine Grenze von 64 kB pro Anfrage genannt. Sie gilt nur im lokalen Dev-Server, nicht auf Vercel, und wurde deshalb gestrichen.
+- **Angepasst:** Die KI hat Region und Umgebungen der Redis-Datenbank in die Planung eingetragen, ohne sie zu kennen. Der Satz wurde entfernt und erst nach eigener Kontrolle in Vercel wieder aufgenommen.
+- **Angepasst:** Ein Vorschlag der KI war, die Redis-Zugangsdaten unter zwei Namenspaaren zu lesen (`KV_REST_API_*` und `UPSTASH_REDIS_REST_*`). Nach Kontrolle der Variablen, die die Upstash-Integration in Vercel tatsächlich setzt, blieb nur `KV_REST_API_*`. Code, Test und `.env.example` wurden angepasst.
+- **Verworfen:** Nach dem Live-Test schlug die KI einen Abbruch-Hinweis für scheinbar abgeschnittene Antworten vor. Die Auffälligkeit war ein Kopierfehler im Testprotokoll, der Vorschlag wurde nicht umgesetzt.
 
 **Warum die Angabe vorab geprüft wird:** Eine Angabe kann Text enthalten, der beim Lesen nicht auffällt, bei maschineller Verarbeitung aber wirkt, etwa weiße Schrift oder Kleinstschrift. Wird die Angabe ungeprüft einer KI zum Abgleich gegeben, könnte sie solche verdeckten Anforderungen umsetzen oder eine Prompt Injection auslösen. Deshalb wird jede Angabe zuerst auf solche Stellen untersucht.
 
@@ -274,7 +278,7 @@ Wir weichen deshalb bewusst ab: Der Key heißt `GEMINI_API_KEY` **ohne** `VITE_`
 
 ### Lokale Ausführung der Serverless Functions
 
-Die Funktionen in `api/` sind im Format von Vercel Serverless Functions geschrieben. Damit `npm run dev` sie ohne Vercel-Konto ausführt, bindet [vite-plugin-api.ts](vite-plugin-api.ts) sie in den Vite-Dev-Server ein: `/api/<name>` ruft `api/<name>.ts` mit Request und Response auf, genau wie auf Vercel. Variablen aus `.env` ohne `VITE_`-Präfix sieht dabei nur der Dev-Server, nie der Browser. Das Deployment auf Vercel ist Teil von ESA 3.
+Die Funktionen in `api/` sind im Format von Vercel Serverless Functions geschrieben. Damit `npm run dev` sie ohne Vercel-Konto ausführt, bindet [vite-plugin-api.ts](vite-plugin-api.ts) sie in den Vite-Dev-Server ein: `/api/<name>` ruft `api/<name>.ts` mit Request und Response auf, genau wie auf Vercel. Variablen aus `.env` ohne `VITE_`-Präfix sieht dabei nur der Dev-Server, nie der Browser. Auf Vercel laufen dieselben Dateien unverändert als Vercel Functions (siehe [Deployment](#deployment)).
 
 ### Open-Meteo: Kontingent und Zwischenspeicher
 
@@ -284,11 +288,12 @@ Open-Meteo rechnet lange Zeiträume und mehrere Variablen als mehrere Anfragen a
 - Historische Kennzahlen bleiben 24 Stunden im Browser gespeichert, Wetterprognosen höchstens 30 Minuten.
 - Ist das Limit trotzdem erreicht, weist die App darauf hin.
 
-### Qualitätssicherung und vorgezogene Themen aus ESA 3
+### Qualitätssicherung
 
-- **CI:** Bei jedem Push auf `main` und jedem Pull Request prüft GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) den Code mit `npm ci`, `npm run lint`, `npm test` und `npm run build` (inklusive TypeScript-Prüfung). In ESA 3 dazugekommen: Lizenzprüfung, `npm audit` und eine SBOM als Artefakt des Laufs (siehe Sicherheit und Nutzungsrechte). CI/CD ist Thema von Kompendium Modul 07 (ESA 3). Wir haben es vorgezogen, damit jeder Pull Request automatisch geprüft wird.
-- **Code Splitting:** `React.lazy` lädt die Diagrammgrafik mit Recharts erst auf der Detailseite, wenn ihr Bereich sichtbar wird und Klimadaten vorliegen. Erklärung und Datentabelle stehen unabhängig davon bereit. Die Grafik behält während des Ladens ihre Höhe von 320 px.
-- **Node.js ab 22.18** ist nötig, weil die Tests TypeScript-Dateien direkt mit `node --test` ausführen. In ESA 3 verwenden lokal, in der CI und auf Vercel alle Node 26.
+- **CI:** Bei jedem Push auf `main` und jedem Pull Request prüft GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) den Code mit `npm ci`, `npm run lint`, `npm test` und `npm run build` (inklusive TypeScript-Prüfung). In ESA 3 dazugekommen: Lizenzprüfung, `npm audit` und eine SBOM als Artefakt des Laufs (siehe Sicherheit und Nutzungsrechte). CI/CD ist Thema von Kompendium Modul 07. Wir haben es schon in ESA 2 eingeführt, damit jeder Pull Request automatisch geprüft wird.
+- **Code Splitting:** Seit ESA 2 lädt `React.lazy` die Diagrammgrafik mit Recharts erst auf der Detailseite, wenn ihr Bereich sichtbar wird und Klimadaten vorliegen. In ESA 3 kamen alle Seiten dazu (siehe Performance).
+- **Node.js 26** lokal, in der CI und auf Vercel. Mindestens Node 22.18 wäre nötig, weil die Tests TypeScript-Dateien direkt mit `node --test` ausführen.
+- **Dokumentation und Code:** Vor der Abgabe wurden alle Dateien darauf geprüft, ob Dateikopf, Funktionsbeschreibung und Code zusammenpassen und ob das Drei-Schichten-Modell eingehalten ist (siehe Einsatz von AI-Tools).
 
 ### Erweiterungen in ESA 3
 
@@ -298,7 +303,13 @@ ESA 3 ergänzt das Vercel-Deployment mit serverseitigen Umgebungsvariablen, Resp
 
 ### Peter Luckmann (Person A)
 
-<!-- Platzhalter für Peter -->
+Am meisten gelernt habe ich, wie viel zwischen „läuft lokal“ und „läuft öffentlich“ liegt. Sobald die App online war, wurde aus einem API-Key eine Kostenfrage und aus einem Formular eine Angriffsfläche. Das Tageskontingent mit Zugangscode, die Bedrohungsanalyse und die Lizenzprüfung in der CI waren für mich die spannendsten Teile, weil sie in keinem Tutorial vorkommen, im Beruf aber selbstverständlich sind.
+
+Die Arbeit mit KI hat mein Vorgehen verändert. Claude Code war ein schneller Pair-Programming-Partner, aber kein verlässlicher. Mehrmals klangen Vorschläge plausibel und waren trotzdem falsch, etwa eine Grenze, die nur lokal galt. Prüfen, bevor man übernimmt, ist dadurch wichtiger geworden, nicht unwichtiger. Dazu gehört auch, sensible Daten bewusst aus dem Chat herauszuhalten: Ein API-Key ist mir über eine Markierung im Editor hineingerutscht und musste sofort getauscht werden.
+
+Die Zusammenarbeit über Pull Requests mit Review hat gut funktioniert, weil wir die Schnittstellen früh festgelegt hatten.
+
+Anders machen würde ich die Planung: kürzer, mit weniger Detail im Voraus und dafür öfter abgeglichen. Barrierefreiheit und mobile Ansicht würde ich von Anfang an mittesten statt nachzurüsten.
 
 ### Christoph Hauser (Person B)
 
