@@ -1,7 +1,7 @@
 /**
- * messung.ts – gemeinsames Format aller Adapter in datenquellen/
+ * messung.ts – gemeinsames Format der beiden Landesadapter in datenquellen/ (Salzburg, Oberösterreich)
  *
- * Jede Datenquelle wird in dieses Format übersetzt. Danach ist egal, woher ein Messwert stammt.
+ * Beide Landesquellen werden in dieses Format übersetzt. Danach ist egal, aus welchem Land ein Messwert stammt.
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann, Christoph Hauser

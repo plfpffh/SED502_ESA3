@@ -2,7 +2,8 @@
  * seen.ts – Stammdaten der Seen (Datenschicht)
  *
  * 14 Seen mit ihren Messstellen. Die Wassertemperaturen kommen live über die Adapter in datenquellen/.
- * Darf nur von datenquellen/, hooks/ und utils/ gelesen werden.
+ * Darf in src/ nur von hooks/ gelesen werden; datenquellen/ und utils/ erhalten die Seen als Parameter
+ * (geprüft in tests/schichten.test.ts).
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann, Christoph Hauser

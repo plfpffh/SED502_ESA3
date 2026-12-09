@@ -1,7 +1,8 @@
 /**
  * SeeKarte.tsx – Karte eines Sees in der Seenliste
  *
- * Reine Darstellung, alle Werte sind in SeeAnsicht bereits berechnet.
+ * Reine Darstellung: Die Werte kommen fertig aus SeeAnsicht, nur der Text zur Kälteserie wird mit eisEinschaetzung()
+ * aus utils/seen.ts ergänzt.
  * Im Modus Baden steht die Wassertemperatur oben, im Modus Eissport die aktuelle Kälteserie bis gestern;
  * die Wassertemperatur bleibt dann in den Fakten sichtbar.
  *

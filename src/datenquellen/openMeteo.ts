@@ -243,7 +243,7 @@ const KAELTESERIE_DAUER = 30 * 60 * 1000;
 const kaelteserieCache = new Map<string, { zeitpunkt: number; serie: AktuelleKaelteserie }>();
 
 /**
- * Aktuelle Kälteserie je See für den Eissport-Modus der Seenliste: Tagesmittel der letzten 92 Tage
+ * Aktuelle Kälteserie je See für den Eissport-Modus der Seenliste und den KI-Berater: Tagesmittel der letzten 92 Tage
  * aus der Forecast-API (past_days), ausgewertet bis gestern. Fällt ein See aus, bleiben die übrigen erhalten.
  * Ergebnisse bleiben 30 Minuten im Speicher, solange sie bis gestern reichen; neuLaden umgeht ihn.
  * Mehr als 92 Tage kann die Serie wegen des Fensters nicht zählen, für die Grenze von 14 Tagen ohne Bedeutung.

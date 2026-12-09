@@ -3,7 +3,9 @@
  *
  * Drei-Schichten-Modell wie bei useStammdaten: Die Seite importiert nichts aus der Datenschicht. Der Lizenzbericht
  * src/daten/lizenzen.json wird von scripts/lizenzen.ts aus package-lock.json und node_modules erzeugt.
- * Die Zuweisung an Drittsoftware[] lässt TypeScript prüfen, dass die JSON-Datei zum Typ passt.
+ * Die Zuweisung an Drittsoftware[] lässt TypeScript prüfen, dass die JSON-Datei zum Typ passt. Wie useStammdaten
+ * braucht der Hook keinen React-State, weil sich die Daten zur Laufzeit nicht ändern. Er ist trotzdem ein Hook, damit
+ * die Darstellung nur über hooks/ an die Datenschicht kommt.
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 3: Seen im Klimawandel
  * @author   Peter Luckmann

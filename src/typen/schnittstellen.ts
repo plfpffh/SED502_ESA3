@@ -66,7 +66,7 @@ export type UseKlimatrend = (see: See) => {
   neuLaden: () => void;
 };
 
-/** hooks/useKaelteserien.ts: aktuelle Kälteserie bis gestern für alle Seen (Eissport-Modus der Seenliste). */
+/** hooks/useKaelteserien.ts: aktuelle Kälteserie bis gestern für alle Seen (Eissport-Modus der Seenliste und des KI-Beraters). */
 export type UseKaelteserien = (seen: See[]) => {
   kaelteserien: AktuelleKaelteserie[];
   isLaden: boolean;

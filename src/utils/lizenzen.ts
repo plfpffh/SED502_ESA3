@@ -7,7 +7,7 @@
  * Entwicklungsabhängigkeiten, die zugleich optionale Peer-Abhängigkeit eines Laufzeit-Pakets sind. Sie liefern nur
  * Typen und landen nicht im Bundle.
  *
- * Positivliste (Planung, Konzept Lizenzen und Nutzungsrechte): nur freizügige Lizenzen ohne Copyleft. Unser eigener
+ * Positivliste (README, Abschnitt Nutzungsrechte): nur freizügige Lizenzen ohne Copyleft. Unser eigener
  * Code steht unter keiner freien Lizenz, deshalb darf nicht unbemerkt z.B. eine GPL-Abhängigkeit dazukommen.
  *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 3: Seen im Klimawandel

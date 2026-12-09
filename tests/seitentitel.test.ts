@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { STANDARD_TITEL, seitentitel } from '../src/utils/seitentitel.ts';
@@ -23,7 +23,9 @@ test('Standardtitel stimmt mit index.html überein', () => {
 
 test('jede Seite setzt ihren Titel mit useSeitentitel', () => {
   const ordner = join(import.meta.dirname, '..', 'src', 'seiten');
-  for (const datei of ['Startseite.tsx', 'Seenliste.tsx', 'SeeDetail.tsx', 'KiBerater.tsx', 'NichtGefunden.tsx', 'Lizenzen.tsx']) {
+  const seiten = readdirSync(ordner).filter((datei) => datei.endsWith('.tsx'));
+  assert.ok(seiten.length >= 8, 'zu wenige Seiten gefunden');
+  for (const datei of seiten) {
     const text = readFileSync(join(ordner, datei), 'utf8');
     assert.match(text, /useSeitentitel\(/, `${datei} ruft useSeitentitel nicht auf`);
   }

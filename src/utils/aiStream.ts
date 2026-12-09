@@ -5,6 +5,10 @@
  * Der API-Key bleibt dadurch auf dem Server. /api/ki liefert bereits reinen Text, deshalb wird hier kein
  * anbieterspezifisches SSE-Format gelesen.
  *
+ * Seit ESA 3 schickt chatStream einen gespeicherten oder neu eingegebenen Zugangscode im Header X-KI-Zugangscode mit,
+ * speichert ihn nach Annahme (utils/kiZugang.ts) und verwirft ihn bei CODE_UNGUELTIG. Ablehnungen durch das
+ * Kontingent kommen als KiHttpFehler mit kennung.
+ *
  * @project  FERNFH SED502 Frontend Development WS 2026/27 ESA 2: Seen im Klimawandel
  * @author   Peter Luckmann
  */
