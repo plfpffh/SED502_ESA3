@@ -294,6 +294,19 @@ Open-Meteo rechnet lange Zeiträume und mehrere Variablen als mehrere Anfragen a
 
 ESA 3 ergänzt das Vercel-Deployment mit serverseitigen Umgebungsvariablen, Responsive Design ab 320 px, Verbesserungen nach WCAG 2.2 und Code Splitting für alle Seiten. Dazu kommen der KI-Zugangsschutz sowie Impressum, Datenschutz und Lizenzen. Die Ergebnisse der Lighthouse- und axe-Prüfungen sind oben verlinkt. Auf die zunächst als Option genannte Landkarte verzichten wir, die Seenliste deckt die Auswahl der Seen bereits ab.
 
+## Persönlicher Rückblick
+
+### Peter Luckmann (Person A)
+
+<!-- Platzhalter für Peter -->
+
+### Christoph Hauser (Person B)
+
+In diesem Semester habe ich viel über das Entwickeln von Webanwendungen gelernt. Die Inhalte des Kurses selbst waren auch Großteiles Neuigkeiten für mich. Dazu zählen auch die Programmiersprachen JavaScript, TypeScript. Mit beiden hatte ich zwar schon kurz zu tun. Aber intensiv hatte ich mit denen noch nicht gearbeitet. Ich komme nämlich aus der Entwicklung von Industriellen Steuerungen, wo wir die Programmiersprachen C und IEC 61131-3 verwenden.  
+Sehr interessant war für mich war auch das gemeinsame Arbeiten im Team bei ESA 2 und ESA 3. In GitHub arbeiteten wir mit einem professionellen Workflow mit Entwicklungsbranches, Pull Requests und gegenseitigen Reviews. Weiteres verwendeten wir auch eine automatisierte Buildpipeline mit automatisierten Tests.  
+Viel gelernt habe ich auch bei der KI-gestützten Softwareentwicklung. Die praxisnahen ESA-Projekte erlaubten mir mit der Verwendung von KI in der Softwareentwicklung zu experimentieren. Einerseits wurde mir dabei die Mächtigkeit dieser Tools zum aktuellen Zeitpunkt umso mehr bewusst andererseits wurden mir auch die neuen Schwierigkeiten aufgezeigt, welche mit solchen Tools entstehen. (beispielsweise das Review von KI-generierten Inhalten).  
+Bezüglich Verbesserungen für ein zukünftiges Projekt: Ich würde in Zukunft Responsive Design und Barrierefreiheit schon früher ins Projekt mit einbinden, sodass nicht erst im nachhinein Verbesserungen am bestehenden Code gemacht werden müssen.
+
 ## Nutzungsrechte
 
 © 2026 Peter Luckmann, Christoph Hauser. Alle Rechte vorbehalten. Das Repository ist zur Bewertung im Rahmen von SED502 öffentlich einsehbar. Eine Weiterverwendung ist nicht gestattet.
